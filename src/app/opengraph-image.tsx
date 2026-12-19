@@ -1,7 +1,10 @@
+import { readFileSync } from "fs";
+import path from "path";
 import { ImageResponse } from "next/og";
 import { siteConfig } from "@/lib/site-config";
 
 export const dynamic = "force-static";
+export const runtime = "nodejs";
 
 export const alt = `${siteConfig.businessName} — Reparación y venta de lavadoras a domicilio en ${siteConfig.city}`;
 export const size = {
@@ -11,6 +14,11 @@ export const size = {
 export const contentType = "image/png";
 
 export default function OpenGraphImage() {
+  const logoBuffer = readFileSync(
+    path.join(process.cwd(), "src", "app", "og-logo.png")
+  );
+  const logoDataUri = `data:image/png;base64,${logoBuffer.toString("base64")}`;
+
   return new ImageResponse(
     (
       <div
@@ -20,9 +28,9 @@ export default function OpenGraphImage() {
           display: "flex",
           flexDirection: "column",
           justifyContent: "space-between",
-          padding: "56px 64px",
+          padding: "52px 64px",
           background:
-            "linear-gradient(125deg, #041d3a 0%, #0a417c 50%, #0f6fb8 100%)",
+            "linear-gradient(125deg, #041d3a 0%, #0a417c 52%, #0f6fb8 100%)",
           color: "#ffffff",
           fontFamily: "sans-serif",
         }}
@@ -34,28 +42,26 @@ export default function OpenGraphImage() {
             justifyContent: "space-between",
           }}
         >
-          <div style={{ display: "flex", alignItems: "center", gap: "16px" }}>
-            <div
-              style={{
-                width: "56px",
-                height: "56px",
-                borderRadius: "16px",
-                background: "#ffffff",
-                color: "#0b4f9e",
-                display: "flex",
-                alignItems: "center",
-                justifyContent: "center",
-                fontSize: "26px",
-                fontWeight: 900,
-              }}
-            >
-              PT
-            </div>
-            <div style={{ display: "flex", flexDirection: "column" }}>
-              <span style={{ fontSize: "26px", fontWeight: 800 }}>
+          <div style={{ display: "flex", alignItems: "center", gap: "20px" }}>
+            {/* eslint-disable-next-line @next/next/no-img-element -- Satori (next/og) requires standard img element */}
+            <img
+              src={logoDataUri}
+              width={116}
+              height={116}
+              alt=""
+              style={{ width: "116px", height: "116px" }}
+            />
+            <div style={{ display: "flex", flexDirection: "column", gap: "4px" }}>
+              <span
+                style={{
+                  fontSize: "34px",
+                  fontWeight: 800,
+                  letterSpacing: "0.01em",
+                }}
+              >
                 {siteConfig.businessName.toUpperCase()}
               </span>
-              <span style={{ fontSize: "16px", color: "#cfe8f6" }}>
+              <span style={{ fontSize: "19px", color: "#cfe8f6" }}>
                 Servicio técnico independiente de lavadoras
               </span>
             </div>
@@ -64,7 +70,7 @@ export default function OpenGraphImage() {
           <div
             style={{
               display: "flex",
-              padding: "10px 20px",
+              padding: "11px 22px",
               borderRadius: "999px",
               border: "1px solid rgba(108, 214, 238, 0.45)",
               background: "rgba(108, 214, 238, 0.14)",
@@ -77,7 +83,7 @@ export default function OpenGraphImage() {
           </div>
         </div>
 
-        <div style={{ display: "flex", flexDirection: "column", gap: "20px" }}>
+        <div style={{ display: "flex", flexDirection: "column", gap: "18px" }}>
           <div
             style={{
               fontSize: "58px",
@@ -110,7 +116,7 @@ export default function OpenGraphImage() {
             display: "flex",
             alignItems: "center",
             justifyContent: "space-between",
-            borderTop: "1px solid rgba(255,255,255,0.18)",
+            borderTop: "1px solid rgba(255,255,255,0.2)",
             paddingTop: "24px",
             fontSize: "20px",
             color: "#e6f2fa",
