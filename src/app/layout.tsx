@@ -1,5 +1,5 @@
 import type { Metadata, Viewport } from "next";
-import { Plus_Jakarta_Sans } from "next/font/google";
+import { Inter, Manrope } from "next/font/google";
 import "./globals.css";
 import {
   COVERAGE_ZONES,
@@ -8,18 +8,23 @@ import {
   SERVICES,
   siteConfig,
 } from "@/lib/site-config";
-import { QuoteProvider } from "@/components/QuoteContext";
-import Header from "@/components/Header";
-import Footer from "@/components/Footer";
 
-const jakarta = Plus_Jakarta_Sans({
+const manrope = Manrope({
   subsets: ["latin"],
   display: "swap",
   preload: true,
+  variable: "--font-manrope",
+});
+
+const inter = Inter({
+  subsets: ["latin"],
+  display: "swap",
+  preload: true,
+  variable: "--font-inter",
 });
 
 export const viewport: Viewport = {
-  themeColor: "#0b1f4b",
+  themeColor: "#0b4f9e",
   width: "device-width",
   initialScale: 1,
 };
@@ -29,17 +34,18 @@ export const metadata: Metadata = {
   applicationName: siteConfig.businessName,
   category: "Home Repair Services",
   title: {
-    default: `${siteConfig.businessName} | Reparación de Lavadoras y Neveras Whirlpool en ${siteConfig.city}`,
+    default: `${siteConfig.businessName} | Reparación y venta de lavadoras a domicilio`,
     template: `%s | ${siteConfig.businessName}`,
   },
-  description: `Servicio técnico independiente a domicilio en ${siteConfig.city}. Diagnóstico el mismo día y reparación de lavadoras, neveras No Frost y secadoras Whirlpool y línea blanca con garantía por escrito.`,
+  description:
+    "Servicio técnico independiente: reparación y mantenimiento de lavadoras a domicilio, compra de usadas y venta de reacondicionadas con garantía. Diagnóstico el mismo día y presupuesto antes de reparar.",
   keywords: [
     `reparación de lavadoras ${siteConfig.city}`,
-    `técnico de neveras ${siteConfig.city}`,
-    `mantenimiento de electrodomésticos a domicilio`,
-    `servicio técnico independiente Whirlpool ${siteConfig.city}`,
-    `reparación de secadoras línea blanca`,
-    `técnico de lavadoras a domicilio`,
+    "mantenimiento de lavadoras a domicilio",
+    "compra y venta de lavadoras usadas",
+    "lavadoras reacondicionadas con garantía",
+    "reparación de neveras y nevecones Bogotá",
+    "reparación de secadoras y estufas Bogotá",
   ],
   alternates: {
     canonical: "/",
@@ -48,9 +54,9 @@ export const metadata: Metadata = {
     },
   },
   openGraph: {
-    title: `${siteConfig.businessName} | Técnico a Domicilio en ${siteConfig.city}`,
+    title: `${siteConfig.businessName} | Reparación y venta de lavadoras a domicilio`,
     description:
-      "Reparación rápida a domicilio de lavadoras, neveras y secadoras Whirlpool y línea blanca. Diagnóstico claro en sitio y garantía por escrito.",
+      "Servicio técnico independiente: reparación y mantenimiento de lavadoras a domicilio, compra de usadas y venta de reacondicionadas con garantía. Diagnóstico el mismo día y presupuesto antes de reparar.",
     url: siteConfig.siteUrl,
     siteName: siteConfig.businessName,
     locale: "es_CO",
@@ -58,8 +64,9 @@ export const metadata: Metadata = {
   },
   twitter: {
     card: "summary_large_image",
-    title: `${siteConfig.businessName} | Reparación Whirlpool y Línea Blanca`,
-    description: `Visitas técnicas el mismo día en ${siteConfig.city}. Lavadoras, neveras y secadoras con diagnóstico claro y garantía por escrito.`,
+    title: `${siteConfig.businessName} | Reparación y venta de lavadoras a domicilio`,
+    description:
+      "Diagnóstico el mismo día, presupuesto antes de reparar y garantía por escrito. Todas las marcas.",
   },
   robots: siteConfig.isDemoMode
     ? {
@@ -100,7 +107,8 @@ export default function RootLayout({
         "@type": "HomeAndConstructionBusiness",
         "@id": `${siteConfig.siteUrl}/#business`,
         name: siteConfig.businessName,
-        description: `Servicio técnico independiente especializado en diagnóstico, mantenimiento y reparación a domicilio de lavadoras, neveras y secadoras Whirlpool y línea blanca en ${siteConfig.city}.`,
+        description:
+          "Servicio técnico independiente especializado en reparación y mantenimiento de lavadoras, secadoras, neveras y estufas a domicilio, compra de usadas y venta de reacondicionadas con garantía.",
         url: siteConfig.siteUrl,
         telephone: `+${siteConfig.whatsappNumber}`,
         priceRange: "$$",
@@ -131,7 +139,7 @@ export default function RootLayout({
         ],
         hasOfferCatalog: {
           "@type": "OfferCatalog",
-          name: "Servicios técnicos de línea blanca a domicilio",
+          name: "Servicios técnicos de lavadoras y línea blanca a domicilio",
           itemListElement: SERVICES.map((service) => ({
             "@type": "Offer",
             itemOffered: {
@@ -159,27 +167,13 @@ export default function RootLayout({
   };
 
   return (
-    <html lang="es">
-      <body
-        className={`${jakarta.className} min-h-screen bg-slate-50 text-slate-900 antialiased selection:bg-amber-300 selection:text-slate-950`}
-      >
-        <a
-          href="#contenido-principal"
-          className="sr-only focus:not-sr-only focus:fixed focus:top-3 focus:left-3 focus:z-50 focus:rounded-xl focus:bg-blue-950 focus:px-4 focus:py-2.5 focus:text-sm focus:font-bold focus:text-white focus:shadow-lg"
-        >
-          Saltar al contenido principal
-        </a>
-
+    <html lang="es" className={`${manrope.variable} ${inter.variable}`}>
+      <body>
         <script
           type="application/ld+json"
           dangerouslySetInnerHTML={{ __html: serializeJsonLd(jsonLd) }}
         />
-
-        <QuoteProvider>
-          <Header />
-          <main id="contenido-principal">{children}</main>
-          <Footer />
-        </QuoteProvider>
+        {children}
       </body>
     </html>
   );

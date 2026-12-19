@@ -5,13 +5,13 @@ export const dynamic = "force-static";
 
 export default function manifest(): MetadataRoute.Manifest {
   return {
-    name: `${siteConfig.businessName} - ${siteConfig.city}`,
+    name: `${siteConfig.businessName} — Reparación y venta de lavadoras`,
     short_name: siteConfig.businessName,
-    description: `Servicio técnico independiente a domicilio de lavadoras, neveras y secadoras Whirlpool y línea blanca en ${siteConfig.city}.`,
+    description: `Servicio técnico independiente de lavadoras, secadoras, neveras y estufas a domicilio en ${siteConfig.city}. Compra de usadas y venta de reacondicionadas con garantía.`,
     start_url: "/",
     display: "standalone",
-    background_color: "#f8fafc",
-    theme_color: "#0b1f4b",
+    background_color: "#f2f8fd",
+    theme_color: "#0b4f9e",
     lang: "es",
     icons: [
       {

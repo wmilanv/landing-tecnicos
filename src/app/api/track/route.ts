@@ -19,10 +19,28 @@ const ALLOWED_TYPES = new Set<TrackEventType>([
 ]);
 
 const ALLOWED_APPLIANCES = new Set([
+  "Reparación de lavadora",
+  "Mantenimiento preventivo",
+  "Instalación de lavadora",
+  "Reparación de secadora",
+  "Comprar lavadora usada",
+  "Lavadora reacondicionada",
   "Lavadora",
   "Nevera / Nevecón",
   "Secadora",
   "Torre de lavado",
+]);
+
+const ALLOWED_BRANDS = new Set([
+  "Samsung",
+  "LG",
+  "Mabe",
+  "Haceb",
+  "Electrolux",
+  "Daewoo",
+  "Bosch",
+  "Whirlpool",
+  "Otra marca",
 ]);
 
 const ALLOWED_URGENCIES = new Set(["Hoy mismo", "Programar visita"]);
@@ -90,10 +108,16 @@ export async function POST(request: Request) {
 
   if (rawType === "quote_submit") {
     const rawAppliance =
-      typeof body.appliance === "string" ? body.appliance : "Lavadora";
+      typeof body.appliance === "string"
+        ? body.appliance
+        : "Reparación de lavadora";
     payload.appliance = ALLOWED_APPLIANCES.has(rawAppliance)
       ? rawAppliance
-      : "Lavadora";
+      : "Reparación de lavadora";
+
+    const rawBrand =
+      typeof body.brand === "string" ? body.brand : "Otra marca";
+    payload.brand = ALLOWED_BRANDS.has(rawBrand) ? rawBrand : "Otra marca";
 
     const rawUrgency =
       typeof body.urgency === "string" ? body.urgency : "Hoy mismo";

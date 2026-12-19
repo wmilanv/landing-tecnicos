@@ -1,783 +1,1302 @@
 import Image from "next/image";
 import {
-  AlertTriangle,
   ArrowRight,
-  BadgeCheck,
-  CheckCircle2,
-  ChevronDown,
+  Banknote,
+  Check,
   Clock,
-  FileCheck2,
+  Droplets,
+  FileText,
   MapPin,
-  MessageCircle,
   Phone,
-  RotateCw,
   ShieldCheck,
-  Snowflake,
-  Sparkles,
+  Star,
+  Truck,
+  WashingMachine,
   Wind,
   Wrench,
 } from "lucide-react";
+import "./landing.css";
 import {
-  COMMON_ISSUES,
-  COMPATIBLE_BRANDS,
-  COVERAGE_ZONES,
+  BRANDS,
+  buildWhatsAppUrl,
+  CATEGORIES,
   defaultWhatsAppUrl,
   FAQS,
   PROCESS_STEPS,
   SERVICES,
   siteConfig,
-  type ApplianceType,
+  TESTIMONIALS,
   type ServiceItem,
 } from "@/lib/site-config";
+import { BrandMark } from "@/components/BrandMarks";
+import ContactForm from "@/components/ContactForm";
+import LandingEffects from "@/components/LandingEffects";
 
 export const dynamic = "force-static";
 
-function ServiceIcon({ icon }: { icon: ServiceItem["icon"] }) {
+function WhatsAppIcon({ size = 19 }: { size?: number }) {
+  return (
+    <svg
+      viewBox="0 0 24 24"
+      width={size}
+      height={size}
+      fill="currentColor"
+      stroke="none"
+      aria-hidden="true"
+    >
+      <path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.297-.347.446-.52.149-.174.198-.298.297-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.504-.334-.01-.669-.01-.993-.01-.347 0-.52.075-.795.298-.273.223-.966.966-.966 2.362 0 1.395 1.015 2.741 1.163 2.933.149.198 2.001 3.056 4.846 4.284.68.295 1.21.469 1.624.601.683.22 1.305.189 1.797.114.547-.082 1.758-.718 2.006-1.413.248-.695.248-1.29.173-1.414-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 0 1-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 0 1-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 0 1 2.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0 0 12.05 0C5.405 0 0 5.406 0 12.052c0 2.117.553 4.178 1.605 5.997L.037 24l2.117-.552a11.8 11.8 0 0 0 5.896 1.524c6.647 0 12.052-5.407 12.052-12.052 0-3.221-1.254-6.247-3.538-8.504" />
+    </svg>
+  );
+}
+
+function ServiceIcon({
+  icon,
+  size = 25,
+}: {
+  icon: ServiceItem["icon"];
+  size?: number;
+}) {
   switch (icon) {
     case "washer":
-      return <RotateCw className="h-5 w-5" aria-hidden="true" />;
-    case "fridge":
-      return <Snowflake className="h-5 w-5" aria-hidden="true" />;
-    case "dryer":
-      return <Wind className="h-5 w-5" aria-hidden="true" />;
+      return <WashingMachine size={size} strokeWidth={1.9} aria-hidden="true" />;
+    case "droplets":
+      return <Droplets size={size} strokeWidth={1.9} aria-hidden="true" />;
+    case "wrench":
+      return <Wrench size={size} strokeWidth={1.9} aria-hidden="true" />;
+    case "wind":
+      return <Wind size={size} strokeWidth={1.9} aria-hidden="true" />;
+    case "banknote":
+      return <Banknote size={size} strokeWidth={1.9} aria-hidden="true" />;
+    case "truck":
+      return <Truck size={size} strokeWidth={1.9} aria-hidden="true" />;
   }
 }
 
-const QUICK_APPLIANCES: {
-  label: string;
-  sublabel: string;
-  appliance: ApplianceType;
-  icon: ServiceItem["icon"];
-}[] = [
-  {
-    label: "Lavadora",
-    sublabel: "Carga superior / frontal",
-    appliance: "Lavadora",
-    icon: "washer",
-  },
-  {
-    label: "Nevera / Nevecón",
-    sublabel: "No Frost / enfriamiento",
-    appliance: "Nevera / Nevecón",
-    icon: "fridge",
-  },
-  {
-    label: "Secadora",
-    sublabel: "A gas / eléctrica / torre",
-    appliance: "Secadora",
-    icon: "dryer",
-  },
-];
+function HeroWasherMini() {
+  return (
+    <svg
+      className="hero-washer"
+      viewBox="0 0 440 480"
+      role="img"
+      aria-label="Lavadora en servicio técnico a domicilio"
+    >
+      <defs>
+        <linearGradient id="panelGrad" x1="0" y1="0" x2="1" y2="0">
+          <stop offset="0%" stopColor="var(--primary)" />
+          <stop offset="58%" stopColor="var(--primary-2)" />
+          <stop offset="100%" stopColor="var(--accent)" />
+        </linearGradient>
+        <linearGradient id="bodyGrad" x1="0" y1="0" x2="0" y2="1">
+          <stop offset="0%" stopColor="#ffffff" />
+          <stop offset="72%" stopColor="#f7fafc" />
+          <stop offset="100%" stopColor="#e9f0f6" />
+        </linearGradient>
+        <radialGradient id="glassGrad" cx="38%" cy="28%" r="80%">
+          <stop offset="0%" stopColor="rgba(255,255,255,0.95)" />
+          <stop offset="55%" stopColor="rgba(255,255,255,0.45)" />
+          <stop offset="100%" stopColor="rgba(255,255,255,0.06)" />
+        </radialGradient>
+        <linearGradient id="waterGrad" x1="0" y1="0" x2="0" y2="1">
+          <stop offset="0%" stopColor="var(--accent)" stopOpacity="0.5" />
+          <stop offset="100%" stopColor="var(--accent)" stopOpacity="0.22" />
+        </linearGradient>
+        <radialGradient id="floorShadow" cx="50%" cy="50%" r="50%">
+          <stop offset="0%" stopColor="#0b1f30" stopOpacity="0.18" />
+          <stop offset="100%" stopColor="#0b1f30" stopOpacity="0" />
+        </radialGradient>
+        <clipPath id="doorClip">
+          <circle cx="220" cy="300" r="84" />
+        </clipPath>
+        <clipPath id="backClip">
+          <rect x="14" y="14" width="412" height="452" rx="52" />
+        </clipPath>
+        <pattern
+          id="dotsPattern"
+          width="26"
+          height="26"
+          patternUnits="userSpaceOnUse"
+        >
+          <circle cx="2" cy="2" r="1.2" fill="rgba(255,255,255,0.55)" />
+        </pattern>
+      </defs>
+      <rect
+        x="14"
+        y="14"
+        width="412"
+        height="452"
+        rx="52"
+        fill="var(--soft)"
+        opacity="0.92"
+      />
+      <rect
+        x="14"
+        y="14"
+        width="412"
+        height="452"
+        fill="url(#dotsPattern)"
+        clipPath="url(#backClip)"
+        opacity="0.55"
+      />
+      <ellipse
+        cx="220"
+        cy="272"
+        rx="176"
+        ry="196"
+        fill="var(--wash)"
+        opacity="0.45"
+      />
+      <ellipse cx="220" cy="446" rx="152" ry="20" fill="url(#floorShadow)" />
+      <rect
+        x="100"
+        y="42"
+        width="240"
+        height="386"
+        rx="30"
+        fill="url(#bodyGrad)"
+        stroke="var(--line)"
+        strokeWidth="1.5"
+      />
+      <rect
+        x="108"
+        y="50"
+        width="224"
+        height="8"
+        rx="4"
+        fill="#ffffff"
+        opacity="0.55"
+      />
+      <path
+        d="M100 72a30 30 0 0 1 30-30h180a30 30 0 0 1 30 30v44H100z"
+        fill="url(#panelGrad)"
+      />
+      <rect
+        x="100"
+        y="44"
+        width="240"
+        height="38"
+        rx="19"
+        fill="#ffffff"
+        opacity="0.08"
+      />
+      <rect
+        x="100"
+        y="116"
+        width="240"
+        height="2"
+        fill="#ffffff"
+        opacity="0.14"
+      />
+      <rect
+        x="122"
+        y="56"
+        width="68"
+        height="28"
+        rx="14"
+        fill="rgba(4,16,28,0.35)"
+        stroke="rgba(255,255,255,0.28)"
+      />
+      <rect
+        x="130"
+        y="64"
+        width="52"
+        height="12"
+        rx="6"
+        fill="var(--hero-accent)"
+        opacity="0.9"
+      />
+      <circle
+        cx="230"
+        cy="70"
+        r="11"
+        fill="rgba(255,255,255,0.18)"
+        stroke="rgba(255,255,255,0.65)"
+        strokeWidth="2"
+      />
+      <circle cx="230" cy="70" r="3.4" fill="#ffffff" />
+      <rect
+        x="228.5"
+        y="61"
+        width="3"
+        height="6"
+        rx="1.5"
+        fill="#ffffff"
+        opacity="0.9"
+      />
+      <circle
+        cx="272"
+        cy="70"
+        r="11"
+        fill="rgba(255,255,255,0.18)"
+        stroke="rgba(255,255,255,0.65)"
+        strokeWidth="2"
+      />
+      <circle cx="272" cy="70" r="3.4" fill="#ffffff" />
+      <rect
+        x="270.5"
+        y="61"
+        width="3"
+        height="6"
+        rx="1.5"
+        fill="#ffffff"
+        opacity="0.9"
+      />
+      <rect
+        x="124"
+        y="132"
+        width="88"
+        height="26"
+        rx="9"
+        fill="var(--wash)"
+        stroke="rgba(11,31,48,0.06)"
+      />
+      <rect
+        x="146"
+        y="141"
+        width="44"
+        height="5"
+        rx="2.5"
+        fill="#ffffff"
+        opacity="0.85"
+      />
+      <circle
+        cx="220"
+        cy="300"
+        r="106"
+        fill="var(--surface)"
+        stroke="var(--line)"
+        strokeWidth="2"
+      />
+      <circle
+        cx="220"
+        cy="300"
+        r="94"
+        fill="none"
+        stroke="url(#panelGrad)"
+        strokeWidth="7"
+      />
+      <circle
+        cx="220"
+        cy="300"
+        r="84"
+        fill="url(#glassGrad)"
+        stroke="rgba(255,255,255,0.75)"
+        strokeWidth="2"
+      />
+      <rect
+        x="322"
+        y="288"
+        width="7"
+        height="24"
+        rx="3.5"
+        fill="var(--line-strong)"
+      />
+      <g clipPath="url(#doorClip)">
+        <path
+          d="M136 316c12-9 24-9 36 0s24 9 36 0 24-9 36 0 24 9 36 0v120H136z"
+          fill="url(#waterGrad)"
+        />
+        <path
+          d="M136 328c12-8 24-8 36 0s24 8 36 0 24-8 36 0 24 8 36 0"
+          fill="none"
+          stroke="#ffffff"
+          strokeOpacity="0.4"
+          strokeWidth="2"
+        />
+        <circle cx="182" cy="330" r="7" fill="#ffffff" opacity="0.75" />
+        <circle cx="252" cy="342" r="5" fill="#ffffff" opacity="0.7" />
+        <circle cx="216" cy="354" r="4" fill="#ffffff" opacity="0.65" />
+        <ellipse
+          cx="190"
+          cy="262"
+          rx="38"
+          ry="20"
+          fill="#ffffff"
+          opacity="0.35"
+          transform="rotate(-28 190 262)"
+        />
+      </g>
+      <circle
+        cx="220"
+        cy="300"
+        r="66"
+        fill="none"
+        stroke="var(--primary)"
+        opacity="0.25"
+        strokeWidth="2"
+        strokeDasharray="5 9"
+      />
+      <rect
+        x="126"
+        y="422"
+        width="26"
+        height="12"
+        rx="6"
+        fill="#9db0c1"
+        opacity="0.55"
+      />
+      <rect
+        x="288"
+        y="422"
+        width="26"
+        height="12"
+        rx="6"
+        fill="#9db0c1"
+        opacity="0.55"
+      />
+      <circle
+        cx="352"
+        cy="160"
+        r="13"
+        fill="none"
+        stroke="var(--accent)"
+        strokeWidth="2.5"
+        opacity="0.6"
+      />
+      <circle
+        cx="376"
+        cy="200"
+        r="7"
+        fill="none"
+        stroke="var(--accent)"
+        strokeWidth="2"
+        opacity="0.5"
+      />
+      <circle
+        cx="80"
+        cy="180"
+        r="9"
+        fill="none"
+        stroke="var(--accent)"
+        strokeWidth="2.5"
+        opacity="0.55"
+      />
+      <circle cx="56" cy="232" r="5" fill="var(--accent)" opacity="0.25" />
+      <circle cx="368" cy="126" r="4" fill="var(--accent)" opacity="0.3" />
+      <circle cx="72" cy="100" r="5" fill="var(--accent)" opacity="0.3" />
+      <path
+        d="M348 286l4.5 11.5L364 302l-11.5 4.5L348 318l-4.5-11.5L332 302l11.5-4.5z"
+        fill="var(--accent)"
+        opacity="0.55"
+      />
+      <path
+        d="M74 118l3.5 9 9 3.5-9 3.5-3.5 9-3.5-9-9-3.5 9-3.5z"
+        fill="var(--accent)"
+        opacity="0.45"
+      />
+      <g transform="translate(352 410) rotate(-28)">
+        <rect x="-60" y="-8" width="120" height="16" rx="8" fill="url(#panelGrad)" />
+        <rect
+          x="-52"
+          y="-6"
+          width="104"
+          height="4"
+          rx="2"
+          fill="#ffffff"
+          opacity="0.3"
+        />
+        <circle cx="-60" cy="0" r="20" fill="var(--accent)" />
+        <circle cx="-60" cy="0" r="8.5" fill="var(--surface)" />
+        <rect x="-72" y="-22" width="16" height="14" fill="var(--surface)" />
+        <circle cx="60" cy="0" r="16" fill="var(--accent)" />
+        <circle cx="60" cy="0" r="7" fill="var(--surface)" />
+      </g>
+    </svg>
+  );
+}
 
 export default function HomePage() {
   return (
-    <div className="bg-white">
-      {/* HERO SECTION */}
-      <section
-        id="inicio"
-        className="bg-tech-grid relative overflow-hidden bg-slate-950 px-5 pt-12 pb-16 text-white sm:px-6 sm:pt-18 sm:pb-24"
-      >
-        <div
-          aria-hidden="true"
-          className="pointer-events-none absolute inset-0 bg-[radial-gradient(ellipse_at_top_right,rgba(30,64,175,0.45),transparent_55%),radial-gradient(ellipse_at_bottom_left,rgba(245,158,11,0.14),transparent_50%)]"
-        />
+    <div className="site" id="top">
+      <LandingEffects />
 
-        <div className="relative mx-auto grid max-w-6xl items-center gap-10 lg:grid-cols-12 lg:gap-12">
-          <div className="space-y-6 lg:col-span-7">
-            <div className="inline-flex flex-wrap items-center gap-2 rounded-full border border-amber-400/30 bg-amber-400/10 px-3.5 py-1.5 text-xs font-semibold text-amber-300">
-              <MapPin className="h-3.5 w-3.5 shrink-0" aria-hidden="true" />
-              <span>Visitas técnicas hoy mismo en {siteConfig.city}</span>
-            </div>
-
-            <h1 className="text-3xl font-extrabold tracking-tight text-white sm:text-5xl sm:leading-[1.12]">
-              Reparación especializada de electrodomésticos{" "}
-              <span className="text-amber-400">Whirlpool</span> y línea blanca
-            </h1>
-
-            <p className="max-w-2xl text-base leading-relaxed text-slate-300 sm:text-lg">
-              Servicio técnico independiente directamente en tu hogar.
-              Diagnosticamos y reparamos lavadoras, neveras No Frost y secadoras
-              con repuestos nuevos, presupuesto previo claro y garantía por
-              escrito.
-            </p>
-
-            <div className="flex flex-col gap-3 pt-1 sm:flex-row sm:items-center">
-              <button
-                type="button"
-                data-quote-trigger=""
-                data-quote-appliance="Lavadora"
-                className="inline-flex cursor-pointer items-center justify-center gap-2 rounded-xl bg-amber-500 px-6 py-3.5 text-sm font-extrabold text-slate-950 shadow-lg shadow-amber-500/20 transition hover:bg-amber-400 sm:text-base"
-              >
-                <Sparkles className="h-5 w-5" aria-hidden="true" />
-                Agendar visita técnica
-              </button>
-
-              <a
-                href={defaultWhatsAppUrl}
-                target="_blank"
-                rel="noopener noreferrer"
-                className="inline-flex items-center justify-center gap-2 rounded-xl bg-emerald-600 px-6 py-3.5 text-sm font-bold text-white shadow-lg shadow-emerald-950/30 transition hover:bg-emerald-500 sm:text-base"
-              >
-                <MessageCircle className="h-5 w-5" aria-hidden="true" />
-                Cotizar por WhatsApp
-              </a>
-            </div>
-
-            <div className="grid grid-cols-1 gap-3 border-t border-white/12 pt-6 text-xs sm:grid-cols-3 sm:gap-4 sm:text-sm">
-              <div className="flex items-center gap-2.5 text-slate-200">
-                <Clock
-                  className="h-4 w-4 shrink-0 text-amber-400"
-                  aria-hidden="true"
-                />
-                <span>Atención el mismo día</span>
-              </div>
-              <div className="flex items-center gap-2.5 text-slate-200">
-                <ShieldCheck
-                  className="h-4 w-4 shrink-0 text-amber-400"
-                  aria-hidden="true"
-                />
-                <span>Garantía por escrito</span>
-              </div>
-              <div className="flex items-center gap-2.5 text-slate-200">
-                <BadgeCheck
-                  className="h-4 w-4 shrink-0 text-amber-400"
-                  aria-hidden="true"
-                />
-                <span>Diagnóstico abonable</span>
-              </div>
-            </div>
-          </div>
-
-          {/* INTERACTIVE QUICK TRIAGE CARD */}
-          <div className="lg:col-span-5">
-            <div className="rounded-2xl border border-white/15 bg-white p-6 text-slate-900 shadow-2xl sm:p-7">
-              <div className="flex items-center justify-between gap-2">
-                <span className="text-xs font-extrabold tracking-wider text-amber-600 uppercase">
-                  Cotización en 30 segundos
-                </span>
-                <span className="inline-flex items-center gap-1.5 rounded-full bg-emerald-50 px-2.5 py-1 text-[11px] font-bold text-emerald-700">
-                  <span
-                    className="h-1.5 w-1.5 rounded-full bg-emerald-500"
-                    aria-hidden="true"
-                  />
-                  Técnicos disponibles
-                </span>
-              </div>
-
-              <h2 className="mt-1.5 text-xl font-extrabold tracking-tight text-blue-950">
-                ¿Qué equipo necesita revisión?
-              </h2>
-              <p className="mt-1 text-xs text-slate-600">
-                Selecciona tu electrodoméstico para enviar el diagnóstico rápido
-                por WhatsApp.
-              </p>
-
-              <div className="mt-4 space-y-2.5">
-                {QUICK_APPLIANCES.map((item) => (
-                  <button
-                    key={item.appliance}
-                    type="button"
-                    data-quote-trigger=""
-                    data-quote-appliance={item.appliance}
-                    className="group flex w-full cursor-pointer items-center justify-between rounded-xl border border-slate-200 bg-slate-50/70 px-4 py-3 text-left transition hover:border-blue-950 hover:bg-blue-950 hover:text-white"
-                  >
-                    <div className="flex items-center gap-3">
-                      <span className="flex h-9 w-9 shrink-0 items-center justify-center rounded-lg bg-blue-950 text-amber-400 transition group-hover:bg-white/15">
-                        <ServiceIcon icon={item.icon} />
-                      </span>
-                      <div>
-                        <span className="block text-sm font-extrabold text-blue-950 transition group-hover:text-white">
-                          {item.label}
-                        </span>
-                        <span className="block text-xs text-slate-500 transition group-hover:text-slate-300">
-                          {item.sublabel}
-                        </span>
-                      </div>
-                    </div>
-                    <ArrowRight
-                      className="h-4 w-4 shrink-0 text-slate-400 transition group-hover:translate-x-0.5 group-hover:text-amber-400"
-                      aria-hidden="true"
-                    />
-                  </button>
-                ))}
-              </div>
-
-              <div className="mt-5 rounded-xl border border-amber-200/80 bg-amber-50/70 px-4 py-3 text-xs leading-relaxed text-slate-700">
-                <strong className="font-bold text-blue-950">
-                  Sin sorpresas en el cobro:
-                </strong>{" "}
-                recibes el valor exacto antes de autorizar cualquier reparación.
-              </div>
-            </div>
-          </div>
-        </div>
-      </section>
-
-      {/* TRUST PILLARS BAND */}
-      <section
-        aria-label="Compromisos del servicio"
-        className="border-b border-slate-200 bg-slate-50/80 px-5 py-7 sm:px-6"
-      >
-        <div className="mx-auto grid max-w-6xl gap-4 sm:grid-cols-2 lg:grid-cols-4">
-          <div className="flex items-center gap-3 rounded-xl bg-white p-4 shadow-2xs ring-1 ring-slate-200/80">
-            <Wrench
-              className="h-5 w-5 shrink-0 text-blue-950"
-              aria-hidden="true"
+      {/* 1. HEADER */}
+      <header className="site-header">
+        <div className="container header-inner">
+          <a href="#top" className="brand" aria-label="Punto Técnico, inicio">
+            <Image
+              src="/images/logo-punto-tecnico-sm.webp"
+              alt="Logo Punto Técnico"
+              width={60}
+              height={60}
+              unoptimized
+              priority
+              className="brand-logo-img"
             />
-            <div>
-              <p className="text-xs font-extrabold text-blue-950">
-                Reparación en tu hogar
-              </p>
-              <p className="text-[11px] text-slate-600">
-                Sin traslados innecesarios
-              </p>
-            </div>
-          </div>
-
-          <div className="flex items-center gap-3 rounded-xl bg-white p-4 shadow-2xs ring-1 ring-slate-200/80">
-            <FileCheck2
-              className="h-5 w-5 shrink-0 text-blue-950"
-              aria-hidden="true"
-            />
-            <div>
-              <p className="text-xs font-extrabold text-blue-950">
-                Presupuesto previo
-              </p>
-              <p className="text-[11px] text-slate-600">
-                Valor cerrado antes de intervenir
-              </p>
-            </div>
-          </div>
-
-          <div className="flex items-center gap-3 rounded-xl bg-white p-4 shadow-2xs ring-1 ring-slate-200/80">
-            <BadgeCheck
-              className="h-5 w-5 shrink-0 text-blue-950"
-              aria-hidden="true"
-            />
-            <div>
-              <p className="text-xs font-extrabold text-blue-950">
-                Repuestos nuevos
-              </p>
-              <p className="text-[11px] text-slate-600">
-                Componentes compatibles garantizados
-              </p>
-            </div>
-          </div>
-
-          <div className="flex items-center gap-3 rounded-xl bg-white p-4 shadow-2xs ring-1 ring-slate-200/80">
-            <ShieldCheck
-              className="h-5 w-5 shrink-0 text-blue-950"
-              aria-hidden="true"
-            />
-            <div>
-              <p className="text-xs font-extrabold text-blue-950">
-                Pruebas frente a ti
-              </p>
-              <p className="text-[11px] text-slate-600">
-                Respaldo de garantía escrita
-              </p>
-            </div>
-          </div>
-        </div>
-
-        {/* BRAND COMPATIBILITY STRIP (neutral typographic wordmarks, compliant with trademark/Ads policies) */}
-        <div className="mx-auto mt-6 max-w-6xl border-t border-slate-200/80 pt-5">
-          <div className="flex flex-col items-start justify-between gap-3 sm:flex-row sm:items-center">
-            <p className="text-[11px] font-bold tracking-wider text-slate-500 uppercase">
-              Compatibilidad técnica independiente:
-            </p>
-            <ul
-              aria-label="Marcas compatibles con el servicio técnico independiente"
-              className="flex flex-wrap items-center gap-2"
-            >
-              {COMPATIBLE_BRANDS.map((brand) => (
-                <li
-                  key={brand}
-                  className={`rounded-lg border px-3 py-1 text-xs font-extrabold tracking-tight ${
-                    brand === "Whirlpool"
-                      ? "border-amber-300 bg-amber-50 text-blue-950"
-                      : "border-slate-200 bg-white text-slate-600"
-                  }`}
-                >
-                  {brand}
-                </li>
-              ))}
-            </ul>
-          </div>
-        </div>
-      </section>
-
-      {/* SERVICES SECTION */}
-      <section
-        id="servicios"
-        aria-labelledby="servicios-heading"
-        className="mx-auto max-w-6xl px-5 py-16 sm:px-6 sm:py-20"
-      >
-        <div className="flex flex-col justify-between gap-4 md:flex-row md:items-end">
-          <div className="max-w-2xl">
-            <span className="text-xs font-extrabold tracking-wider text-amber-600 uppercase">
-              Especialidades técnicas
-            </span>
-            <h2
-              id="servicios-heading"
-              className="mt-1.5 text-2xl font-extrabold tracking-tight text-blue-950 sm:text-3xl"
-            >
-              Mantenimiento y reparación de línea blanca a domicilio
-            </h2>
-            <p className="mt-2 text-sm leading-relaxed text-slate-600 sm:text-base">
-              Atención técnica independiente para equipos residenciales
-              Whirlpool y principales marcas del mercado.
-            </p>
-          </div>
-          <a
-            href={siteConfig.phoneHref}
-            className="inline-flex shrink-0 items-center gap-2 self-start rounded-xl border border-slate-300 px-4 py-2.5 text-xs font-bold text-blue-950 transition hover:bg-slate-50 md:self-auto"
-          >
-            <Phone className="h-4 w-4 text-amber-600" aria-hidden="true" />
-            Línea directa: {siteConfig.phoneDisplay}
-          </a>
-        </div>
-
-        <div className="mt-10 grid gap-6 md:grid-cols-3">
-          {SERVICES.map((service) => (
-            <article
-              key={service.id}
-              className="group flex flex-col justify-between overflow-hidden rounded-2xl border border-slate-200 bg-white shadow-xs transition hover:-translate-y-0.5 hover:border-blue-950/35 hover:shadow-lg"
-            >
-              <div>
-                <div className="relative aspect-video w-full overflow-hidden bg-slate-100">
-                  <Image
-                    src={service.image}
-                    alt={service.imageAlt}
-                    width={640}
-                    height={360}
-                    unoptimized
-                    loading="lazy"
-                    decoding="async"
-                    className="h-full w-full object-cover transition duration-500 group-hover:scale-[1.03]"
-                  />
-                  <div
-                    aria-hidden="true"
-                    className="pointer-events-none absolute inset-0 bg-gradient-to-t from-slate-950/45 via-transparent to-transparent"
-                  />
-                  <span className="absolute top-3 right-3 rounded-full bg-white/95 px-3 py-1 text-[11px] font-bold text-blue-950 shadow-xs backdrop-blur-xs">
-                    {service.badge}
-                  </span>
-                  <div className="absolute bottom-3 left-3 flex h-10 w-10 items-center justify-center rounded-xl bg-blue-950 text-amber-400 shadow-md ring-1 ring-white/15">
-                    <ServiceIcon icon={service.icon} />
-                  </div>
-                </div>
-
-                <div className="p-6 pb-0">
-                  <h3 className="text-lg font-extrabold tracking-tight text-blue-950">
-                    {service.title}
-                  </h3>
-                  <p className="mt-2 text-sm leading-relaxed text-slate-600">
-                    {service.description}
-                  </p>
-
-                  <ul className="mt-5 space-y-2.5 border-t border-slate-100 pt-4">
-                    {service.items.map((item) => (
-                      <li
-                        key={item}
-                        className="flex items-start gap-2.5 text-xs leading-relaxed font-medium text-slate-700"
-                      >
-                        <CheckCircle2
-                          className="mt-0.5 h-4 w-4 shrink-0 text-emerald-600"
-                          aria-hidden="true"
-                        />
-                        <span>{item}</span>
-                      </li>
-                    ))}
-                  </ul>
-                </div>
-              </div>
-
-              <div className="p-6 pt-6">
-                <button
-                  type="button"
-                  data-quote-trigger=""
-                  data-quote-appliance={service.appliance}
-                  className="inline-flex w-full cursor-pointer items-center justify-center gap-2 rounded-xl border-2 border-blue-950 px-4 py-2.5 text-sm font-extrabold text-blue-950 transition hover:bg-blue-950 hover:text-white"
-                >
-                  <span>Cotizar {service.appliance}</span>
-                  <ArrowRight className="h-4 w-4" aria-hidden="true" />
-                </button>
-              </div>
-            </article>
-          ))}
-        </div>
-      </section>
-
-      {/* INTERACTIVE COMMON ISSUES SECTION */}
-      <section
-        id="fallas"
-        aria-labelledby="fallas-heading"
-        className="border-y border-slate-200/80 bg-slate-100/75 px-5 py-16 sm:px-6 sm:py-20"
-      >
-        <div className="mx-auto max-w-6xl">
-          <div className="max-w-2xl">
-            <span className="text-xs font-extrabold tracking-wider text-amber-600 uppercase">
-              Diagnóstico rápido interactivo
-            </span>
-            <h2
-              id="fallas-heading"
-              className="mt-1.5 text-2xl font-extrabold tracking-tight text-blue-950 sm:text-3xl"
-            >
-              ¿Reconoces alguna de estas fallas?
-            </h2>
-            <p className="mt-2 text-sm leading-relaxed text-slate-600 sm:text-base">
-              Si tu equipo presenta alguno de estos síntomas, desconéctalo para
-              evitar daños mayores en motor o tarjeta electrónica. Toca una
-              falla para cotizarla de inmediato.
-            </p>
-          </div>
-
-          <div className="mt-9 grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
-            {COMMON_ISSUES.map((issue) => (
-              <button
-                key={issue.id}
-                type="button"
-                data-quote-trigger=""
-                data-quote-appliance={issue.appliance}
-                data-quote-issue={issue.title}
-                className="group flex cursor-pointer flex-col justify-between rounded-2xl border border-slate-200 bg-white p-5 text-left shadow-2xs transition hover:-translate-y-0.5 hover:border-amber-500/70 hover:shadow-md"
-              >
-                <div>
-                  <div className="flex items-center justify-between gap-2">
-                    <span className="inline-flex items-center gap-1.5 rounded-full bg-amber-50 px-2.5 py-1 text-[11px] font-bold text-amber-800">
-                      <AlertTriangle
-                        className="h-3.5 w-3.5 text-amber-600"
-                        aria-hidden="true"
-                      />
-                      {issue.tag}
-                    </span>
-                    <ArrowRight
-                      className="h-4 w-4 text-slate-300 transition group-hover:translate-x-0.5 group-hover:text-blue-950"
-                      aria-hidden="true"
-                    />
-                  </div>
-                  <h3 className="mt-3 text-sm font-extrabold text-slate-900 group-hover:text-blue-950">
-                    {issue.title}
-                  </h3>
-                  <p className="mt-1.5 text-xs leading-relaxed text-slate-600">
-                    {issue.hint}
-                  </p>
-                </div>
-
-                <span className="mt-4 inline-flex items-center gap-1 text-xs font-bold text-blue-950">
-                  Reportar esta falla
-                  <ArrowRight className="h-3.5 w-3.5" aria-hidden="true" />
-                </span>
-              </button>
-            ))}
-          </div>
-        </div>
-      </section>
-
-      {/* PROCESS SECTION */}
-      <section
-        id="proceso"
-        aria-labelledby="proceso-heading"
-        className="mx-auto max-w-6xl px-5 py-16 sm:px-6 sm:py-20"
-      >
-        <div className="grid items-center gap-10 lg:grid-cols-12">
-          <div className="lg:col-span-6">
-            <span className="text-xs font-extrabold tracking-wider text-amber-600 uppercase">
-              Proceso transparente
-            </span>
-            <h2
-              id="proceso-heading"
-              className="mt-1.5 text-2xl font-extrabold tracking-tight text-blue-950 sm:text-3xl"
-            >
-              Así funciona nuestra visita técnica a domicilio
-            </h2>
-            <p className="mt-2 text-sm leading-relaxed text-slate-600 sm:text-base">
-              Claridad total desde el primer mensaje hasta la entrega de tu
-              electrodoméstico funcionando con garantía escrita.
-            </p>
-
-            <div className="mt-6 overflow-hidden rounded-2xl border border-slate-200 bg-slate-100 shadow-md">
-              <div className="relative aspect-video w-full">
-                <Image
-                  src="/images/tecnico-domicilio.webp"
-                  alt={`Técnico independiente realizando diagnóstico con multímetro a una lavadora en domicilio en ${siteConfig.city}`}
-                  width={900}
-                  height={506}
-                  unoptimized
-                  loading="lazy"
-                  decoding="async"
-                  className="h-full w-full object-cover"
-                />
-                <div
-                  aria-hidden="true"
-                  className="pointer-events-none absolute inset-0 bg-gradient-to-t from-slate-950/60 via-transparent to-transparent"
-                />
-                <div className="absolute right-4 bottom-3.5 left-4 flex items-center justify-between gap-2 text-white">
-                  <span className="inline-flex items-center gap-1.5 rounded-full bg-blue-950/90 px-3 py-1 text-xs font-bold backdrop-blur-xs">
-                    <ShieldCheck
-                      className="h-3.5 w-3.5 text-amber-400"
-                      aria-hidden="true"
-                    />
-                    Diagnóstico técnico en tu hogar
-                  </span>
-                  <span className="hidden rounded-full bg-emerald-600/95 px-2.5 py-1 text-[11px] font-bold sm:inline-block">
-                    Sin traslados
-                  </span>
-                </div>
-              </div>
-            </div>
-          </div>
-
-          <div className="lg:col-span-6">
-            <ol className="grid gap-4 sm:grid-cols-2">
-              {PROCESS_STEPS.map((item) => (
-                <li
-                  key={item.step}
-                  className="relative rounded-2xl border border-slate-200 bg-slate-50/70 p-5"
-                >
-                  <span className="inline-flex h-9 w-9 items-center justify-center rounded-xl bg-blue-950 text-xs font-extrabold text-amber-400">
-                    {item.step}
-                  </span>
-                  <h3 className="mt-3.5 text-sm font-extrabold text-blue-950 sm:text-base">
-                    {item.title}
-                  </h3>
-                  <p className="mt-1.5 text-xs leading-relaxed text-slate-600">
-                    {item.description}
-                  </p>
-                </li>
-              ))}
-            </ol>
-
-            <div className="mt-5 flex flex-col items-start justify-between gap-4 rounded-2xl border border-emerald-200 bg-emerald-50/70 p-5 sm:flex-row sm:items-center">
-              <div className="flex items-start gap-3">
-                <ShieldCheck
-                  className="mt-0.5 h-5 w-5 shrink-0 text-emerald-700"
-                  aria-hidden="true"
-                />
-                <div>
-                  <h3 className="text-sm font-extrabold text-slate-900">
-                    Política de diagnóstico abonable
-                  </h3>
-                  <p className="mt-0.5 text-xs leading-relaxed text-slate-700">
-                    Si apruebas la cotización de reparación, el valor de la
-                    visita se abona al costo total del servicio.
-                  </p>
-                </div>
-              </div>
-              <button
-                type="button"
-                data-quote-trigger=""
-                className="inline-flex shrink-0 cursor-pointer items-center gap-2 rounded-xl bg-blue-950 px-4 py-2.5 text-xs font-extrabold text-white transition hover:bg-blue-900"
-              >
-                Solicitar diagnóstico
-                <ArrowRight className="h-4 w-4" aria-hidden="true" />
-              </button>
-            </div>
-          </div>
-        </div>
-      </section>
-
-      {/* COVERAGE ZONES SECTION */}
-      <section
-        id="cobertura"
-        aria-labelledby="cobertura-heading"
-        className="mx-auto max-w-6xl px-5 pb-16 sm:px-6 sm:pb-20"
-      >
-        <div className="rounded-3xl border border-slate-200 bg-slate-50 p-6 sm:p-10">
-          <div className="flex flex-col justify-between gap-6 md:flex-row md:items-center">
-            <div className="max-w-xl">
-              <span className="text-xs font-extrabold tracking-wider text-amber-600 uppercase">
-                Unidades móviles por sector
+            <span className="brand-text">
+              <span className="brand-name">
+                PUNTO <b>TÉCNICO</b>
               </span>
-              <h2
-                id="cobertura-heading"
-                className="mt-1.5 text-2xl font-extrabold tracking-tight text-blue-950"
-              >
-                Zonas de cobertura en {siteConfig.city}
-              </h2>
-              <p className="mt-2 text-sm leading-relaxed text-slate-600">
-                Selecciona tu sector para agendar una visita prioritaria con el
-                técnico más cercano a tu barrio.
-              </p>
-            </div>
+              <span className="brand-sub">
+                Servicio independiente de lavadoras
+              </span>
+            </span>
+          </a>
 
+          <nav className="main-nav" aria-label="Secciones">
+            <a href="#servicios">Servicios</a>
+            <a href="#marcas">Marcas</a>
+            <a href="#proceso">Proceso</a>
+            <a href="#compra-venta">Compra y venta</a>
+            <a href="#contacto">Contacto</a>
+          </nav>
+
+          <div className="header-cta">
             <a
+              className="btn btn-outline btn-sm"
               href={defaultWhatsAppUrl}
               target="_blank"
               rel="noopener noreferrer"
-              className="inline-flex shrink-0 items-center justify-center gap-2 rounded-xl bg-blue-950 px-5 py-3 text-sm font-bold text-white transition hover:bg-blue-900"
+              aria-label="Escribir por WhatsApp"
             >
-              <MapPin className="h-4 w-4 text-amber-400" aria-hidden="true" />
-              Consultar disponibilidad en mi barrio
+              <WhatsAppIcon size={17} />
+              <span className="cta-label">WhatsApp</span>
+            </a>
+            <a
+              className="btn btn-primary btn-sm"
+              href={siteConfig.phoneHref}
+              aria-label={`Llamar al ${siteConfig.phoneDisplay}`}
+            >
+              <Phone size={16} strokeWidth={1.9} aria-hidden="true" />
+              <span className="cta-label">{siteConfig.phoneDisplay}</span>
             </a>
           </div>
+        </div>
+      </header>
 
-          <div className="mt-7 grid grid-cols-1 gap-3 sm:grid-cols-2 lg:grid-cols-4">
-            {COVERAGE_ZONES.map((zone) => (
-              <button
-                key={zone}
-                type="button"
-                data-quote-trigger=""
-                data-quote-neighborhood={zone}
-                className="group flex cursor-pointer items-center justify-between gap-2 rounded-xl border border-slate-200 bg-white px-4 py-3 text-left text-xs font-bold text-slate-800 transition hover:border-blue-950 hover:bg-blue-950 hover:text-white"
+      <main>
+        {/* 2. HERO + MARQUEE */}
+        <section className="hero">
+          <div className="grain" aria-hidden="true" />
+          <div className="container hero-grid">
+            <div className="hero-copy">
+              <span className="seal" data-reveal="true">
+                <ShieldCheck size={16} strokeWidth={1.9} aria-hidden="true" />
+                Servicio técnico independiente — no somos técnicos oficiales
+              </span>
+
+              <h1 data-reveal="true" style={{ ["--d" as string]: "60ms" }}>
+                Reparación y mantenimiento de{" "}
+                <span className="hero-em">lavadoras</span> a domicilio
+              </h1>
+
+              <p
+                className="lead"
+                data-reveal="true"
+                style={{ ["--d" as string]: "120ms" }}
               >
-                <span className="flex items-center gap-2.5">
-                  <span
-                    className="h-2 w-2 shrink-0 rounded-full bg-amber-500"
+                Diagnóstico el mismo día, presupuesto antes de reparar y
+                garantía por escrito. También compramos tu lavadora usada y
+                vendemos reacondicionadas.
+              </p>
+
+              <ul
+                className="hero-meta"
+                data-reveal="true"
+                style={{ ["--d" as string]: "180ms" }}
+              >
+                <li>
+                  <span className="dot" />
+                  Diagnóstico a domicilio el mismo día
+                </li>
+                <li>
+                  <span className="dot" />
+                  Presupuesto aprobado antes de reparar
+                </li>
+                <li>
+                  <span className="dot" />
+                  Garantía por escrito
+                </li>
+              </ul>
+
+              <div
+                className="hero-cta"
+                data-reveal="true"
+                style={{ ["--d" as string]: "240ms" }}
+              >
+                <a
+                  className="btn btn-invert btn-lg"
+                  href={defaultWhatsAppUrl}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                >
+                  <WhatsAppIcon size={20} />
+                  Escribir por WhatsApp
+                  <ArrowRight
+                    size={16}
+                    strokeWidth={1.9}
+                    className="btn-arrow"
                     aria-hidden="true"
                   />
-                  {zone}
-                </span>
-                <ArrowRight
-                  className="h-3.5 w-3.5 text-slate-400 transition group-hover:translate-x-0.5 group-hover:text-amber-400"
-                  aria-hidden="true"
-                />
-              </button>
-            ))}
-          </div>
-        </div>
-      </section>
+                </a>
+                <a className="btn btn-ghost btn-lg" href={siteConfig.phoneHref}>
+                  <Phone size={18} strokeWidth={1.9} aria-hidden="true" />
+                  Llamar al {siteConfig.phoneDisplay}
+                </a>
+              </div>
 
-      {/* ZERO-JS NATIVE FAQ ACCORDION SECTION */}
-      <section
-        id="preguntas"
-        aria-labelledby="preguntas-heading"
-        className="border-t border-slate-200/80 bg-slate-50/70 px-5 py-16 sm:px-6 sm:py-20"
-      >
-        <div className="mx-auto max-w-4xl">
-          <div className="text-center">
-            <span className="text-xs font-extrabold tracking-wider text-amber-600 uppercase">
-              Resolvemos tus dudas
-            </span>
-            <h2
-              id="preguntas-heading"
-              className="mt-1.5 text-2xl font-extrabold tracking-tight text-blue-950 sm:text-3xl"
-            >
-              Preguntas frecuentes sobre el servicio
-            </h2>
-            <p className="mx-auto mt-2 max-w-2xl text-sm text-slate-600 sm:text-base">
-              Información clara sobre cobertura, garantía, visitas el mismo día
-              y nuestra operación como técnicos independientes.
-            </p>
-          </div>
-
-          <div className="mt-9 space-y-3">
-            {FAQS.map((faq, index) => (
-              <details
-                key={faq.question}
-                open={index === 0}
-                className="group rounded-2xl border border-slate-200 bg-white shadow-2xs transition open:border-blue-950/30 open:shadow-sm"
+              <p
+                className="hero-note"
+                data-reveal="true"
+                style={{ ["--d" as string]: "300ms" }}
               >
-                <summary className="flex cursor-pointer list-none items-center justify-between gap-4 px-5 py-4 text-left text-sm font-extrabold text-blue-950 sm:px-6 sm:text-base">
-                  <span>{faq.question}</span>
-                  <ChevronDown
-                    className="faq-chevron h-5 w-5 shrink-0 text-slate-400 transition-transform duration-200"
-                    aria-hidden="true"
-                  />
-                </summary>
-                <div className="border-t border-slate-100 px-5 pt-3 pb-5 text-sm leading-relaxed text-slate-600 sm:px-6">
-                  {faq.answer}
-                </div>
-              </details>
-            ))}
-          </div>
-        </div>
-      </section>
-
-      {/* FINAL GUARANTEE CTA SECTION */}
-      <section
-        id="garantia"
-        aria-labelledby="garantia-heading"
-        className="mx-auto max-w-6xl px-5 py-16 sm:px-6 sm:py-20"
-      >
-        <div className="bg-tech-grid relative overflow-hidden rounded-3xl bg-blue-950 px-6 py-12 text-white shadow-xl sm:px-12 sm:py-14">
-          <div
-            aria-hidden="true"
-            className="pointer-events-none absolute inset-0 bg-[radial-gradient(circle_at_top,rgba(251,191,36,0.16),transparent_60%)]"
-          />
-
-          <div className="relative mx-auto max-w-3xl text-center">
-            <div className="mx-auto flex h-14 w-14 items-center justify-center rounded-2xl bg-amber-400/15 text-amber-400 ring-1 ring-amber-400/30">
-              <ShieldCheck className="h-8 w-8" aria-hidden="true" />
+                Atendemos a domicilio en tu ciudad y municipios cercanos.
+                Confirma tu zona por WhatsApp.
+              </p>
             </div>
 
-            <h2
-              id="garantia-heading"
-              className="mt-5 text-2xl font-extrabold tracking-tight sm:text-3xl"
-            >
-              Recupera tu electrodoméstico hoy con garantía por escrito
-            </h2>
-            <p className="mx-auto mt-3 max-w-2xl text-sm leading-relaxed text-slate-300 sm:text-base">
-              Escríbenos ahora por WhatsApp o agenda tu visita técnica. Te
-              confirmamos disponibilidad en tu zona y horario exacto de llegada.
-            </p>
+            <div className="hero-art">
+              <span className="orb orb-1" aria-hidden="true" />
+              <span className="orb orb-2" aria-hidden="true" />
+              <div className="hero-photo-stack">
+                <div className="photo-frame main-photo">
+                  <Image
+                    src="/images/hero-tecnico.webp"
+                    alt="Técnico de Punto Técnico reparando una lavadora a domicilio"
+                    width={720}
+                    height={960}
+                    unoptimized
+                    priority
+                  />
+                </div>
+                <div className="washer-mini" aria-hidden="true">
+                  <HeroWasherMini />
+                </div>
+              </div>
+              <span className="art-chip art-chip-1">
+                <ShieldCheck size={17} strokeWidth={1.9} aria-hidden="true" />
+                Garantía por escrito
+              </span>
+              <span className="art-chip art-chip-2">
+                <Clock size={17} strokeWidth={1.9} aria-hidden="true" />
+                Respuesta el mismo día
+              </span>
+            </div>
+          </div>
 
-            <div className="mt-8 flex flex-col justify-center gap-3.5 sm:flex-row">
+          <div className="marquee" aria-label="Marcas que reparamos">
+
+            <div className="marquee-track">
+              <div className="marquee-group" aria-hidden="false">
+                {BRANDS.map((brand) => (
+                  <span key={brand.id} className="marquee-item">
+                    {brand.name}
+                  </span>
+                ))}
+              </div>
+              <div className="marquee-group" aria-hidden="true">
+                {BRANDS.map((brand) => (
+                  <span key={`${brand.id}-dup`} className="marquee-item">
+                    {brand.name}
+                  </span>
+                ))}
+              </div>
+            </div>
+          </div>
+        </section>
+
+        {/* 3. TRUST BAND */}
+        <section className="trust" aria-label="Beneficios del servicio">
+          <div className="container trust-grid">
+            <div className="trust-item">
+              <span className="trust-icon">
+                <MapPin size={20} strokeWidth={1.9} aria-hidden="true" />
+              </span>
+              <div>
+                <strong>Diagnóstico a domicilio</strong>
+                <span>El mismo día</span>
+              </div>
+            </div>
+            <div className="trust-item">
+              <span className="trust-icon">
+                <FileText size={20} strokeWidth={1.9} aria-hidden="true" />
+              </span>
+              <div>
+                <strong>Presupuesto transparente</strong>
+                <span>Antes de reparar</span>
+              </div>
+            </div>
+            <div className="trust-item">
+              <span className="trust-icon">
+                <ShieldCheck size={20} strokeWidth={1.9} aria-hidden="true" />
+              </span>
+              <div>
+                <strong>Garantía por escrito</strong>
+                <span>En cada reparación</span>
+              </div>
+            </div>
+            <div className="trust-item">
+              <span className="trust-icon">
+                <Wrench size={20} strokeWidth={1.9} aria-hidden="true" />
+              </span>
+              <div>
+                <strong>Repuestos con garantía</strong>
+                <span>Calidad comprobada</span>
+              </div>
+            </div>
+          </div>
+        </section>
+
+        {/* 4. ¿POR QUÉ ELEGIRNOS? */}
+        <section id="porque" className="section">
+          <div className="container about-grid">
+            <div className="about-media" data-reveal="true">
+              <div className="photo-frame about-photo">
+                <Image
+                  src="/images/entrega-lavadora.webp"
+                  alt="Técnico llevando e instalando una lavadora en domicilio"
+                  width={900}
+                  height={675}
+                  unoptimized
+                  loading="lazy"
+                />
+              </div>
+              <div className="about-card">
+                <span className="about-card-icon">
+                  <MapPin size={20} strokeWidth={1.9} aria-hidden="true" />
+                </span>
+                <div>
+                  <strong>A domicilio</strong>
+                  <span>Visitas el mismo día en tu zona</span>
+                </div>
+              </div>
+            </div>
+
+            <div
+              className="about-copy"
+              data-reveal="true"
+              style={{ ["--d" as string]: "120ms" }}
+            >
+              <span className="eyebrow">¿Por qué elegirnos?</span>
+              <h2>Técnicos que llegan, explican y garantizan</h2>
+              <p>
+                Somos un servicio técnico independiente especializado en
+                lavadoras: llegamos a tu casa, revisamos el equipo, te
+                explicamos la falla con palabras simples y solo reparas cuando
+                apruebas el presupuesto.
+              </p>
+              <ul className="about-list">
+                <li>
+                  <span className="about-check">
+                    <Check size={12} strokeWidth={3} aria-hidden="true" />
+                  </span>
+                  Diagnóstico a domicilio el mismo día, sin llevarnos tu
+                  lavadora.
+                </li>
+                <li>
+                  <span className="about-check">
+                    <Check size={12} strokeWidth={3} aria-hidden="true" />
+                  </span>
+                  Presupuesto claro antes de reparar: repuesto y mano de obra
+                  por separado.
+                </li>
+                <li>
+                  <span className="about-check">
+                    <Check size={12} strokeWidth={3} aria-hidden="true" />
+                  </span>
+                  Garantía por escrito en cada reparación y repuesto instalado.
+                </li>
+                <li>
+                  <span className="about-check">
+                    <Check size={12} strokeWidth={3} aria-hidden="true" />
+                  </span>
+                  Si no conviene reparar, te la compramos o la recibimos como
+                  parte de pago.
+                </li>
+              </ul>
               <a
+                className="btn btn-primary"
                 href={defaultWhatsAppUrl}
                 target="_blank"
                 rel="noopener noreferrer"
-                className="inline-flex items-center justify-center gap-2 rounded-xl bg-emerald-500 px-6 py-3.5 text-sm font-extrabold text-slate-950 shadow-md transition hover:bg-emerald-400"
               >
-                <MessageCircle className="h-5 w-5" aria-hidden="true" />
-                Hablar con un técnico por WhatsApp
+                <WhatsAppIcon size={19} />
+                Agendar visita
+                <ArrowRight
+                  size={16}
+                  strokeWidth={1.9}
+                  className="btn-arrow"
+                  aria-hidden="true"
+                />
               </a>
-              <button
-                type="button"
-                data-quote-trigger=""
-                className="inline-flex cursor-pointer items-center justify-center gap-2 rounded-xl border border-amber-400/60 px-6 py-3.5 text-sm font-bold text-amber-300 transition hover:bg-white/10"
-              >
-                Agendar visita ahora
-              </button>
+            </div>
+          </div>
+        </section>
+
+        {/* 5. SERVICIOS */}
+        <section id="servicios" className="section">
+          <div className="container">
+            <div className="section-head" data-reveal="true">
+              <span className="eyebrow">Servicios</span>
+              <h2>Todo lo que tu lavadora necesita, a domicilio</h2>
+              <p>
+                Reparación, mantenimiento, instalación y también compra y venta
+                de lavadoras. Agenda por WhatsApp y te confirmamos la visita.
+              </p>
             </div>
 
-            <p className="mt-5 text-xs text-slate-400">
-              Horario de atención: {siteConfig.scheduleDisplay} · Línea directa{" "}
-              <a
-                href={siteConfig.phoneHref}
-                className="font-bold text-white underline decoration-amber-400/60 underline-offset-4 hover:text-amber-300"
-              >
-                {siteConfig.phoneDisplay}
-              </a>
+            <div className="services-grid">
+              {SERVICES.map((service) =>
+                service.featured ? (
+                  <article
+                    key={service.id}
+                    className="service-card featured"
+                    data-reveal="true"
+                  >
+                    <span className="service-index">{service.index}</span>
+                    <span className="service-icon">
+                      <ServiceIcon icon={service.icon} size={32} />
+                    </span>
+                    <div className="service-body">
+                      {service.badge ? (
+                        <span className="service-badge">
+                          <Check size={11} strokeWidth={3} aria-hidden="true" />
+                          {service.badge}
+                        </span>
+                      ) : null}
+                      <h3>{service.title}</h3>
+                      <p>{service.description}</p>
+                      {service.tags ? (
+                        <div className="service-tags">
+                          {service.tags.map((tag) => (
+                            <span key={tag}>
+                              <Check
+                                size={11}
+                                strokeWidth={3}
+                                aria-hidden="true"
+                              />
+                              {tag}
+                            </span>
+                          ))}
+                        </div>
+                      ) : null}
+                      <a
+                        className="service-link"
+                        href={buildWhatsAppUrl(service.whatsappMessage)}
+                        target="_blank"
+                        rel="noopener noreferrer"
+                      >
+                        Agendar por WhatsApp{" "}
+                        <ArrowRight
+                          size={15}
+                          strokeWidth={1.9}
+                          aria-hidden="true"
+                        />
+                      </a>
+                    </div>
+                  </article>
+                ) : (
+                  <article
+                    key={service.id}
+                    className="service-card"
+                    data-reveal="true"
+                  >
+                    <span className="service-index">{service.index}</span>
+                    <span className="service-icon">
+                      <ServiceIcon icon={service.icon} size={25} />
+                    </span>
+                    <h3>{service.title}</h3>
+                    <p>{service.description}</p>
+                    <a
+                      className="service-link"
+                      href={buildWhatsAppUrl(service.whatsappMessage)}
+                      target="_blank"
+                      rel="noopener noreferrer"
+                    >
+                      Agendar por WhatsApp{" "}
+                      <ArrowRight
+                        size={15}
+                        strokeWidth={1.9}
+                        aria-hidden="true"
+                      />
+                    </a>
+                  </article>
+                )
+              )}
+            </div>
+          </div>
+        </section>
+
+        {/* 6. CATEGORÍAS BOGOTÁ */}
+        <section id="categorias" className="section section-alt">
+          <div className="container">
+            <div className="section-head" data-reveal="true">
+              <span className="eyebrow">Servicios en Bogotá</span>
+              <h2>Neveras, lavadoras, secadoras y estufas a domicilio</h2>
+              <p>
+                Mantenimiento y reparación de electrodomésticos en Bogotá y
+                municipios cercanos. El técnico llega a tu casa, diagnostica y
+                te da presupuesto antes de reparar.
+              </p>
+            </div>
+
+            <div className="cat-grid">
+              {CATEGORIES.map((cat) => (
+                <a
+                  key={cat.id}
+                  className="cat-card"
+                  href={buildWhatsAppUrl(cat.whatsappMessage)}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  data-reveal="true"
+                >
+                  <Image
+                    src={cat.image}
+                    alt={cat.imageAlt}
+                    width={640}
+                    height={440}
+                    unoptimized
+                    loading="lazy"
+                  />
+                  <div className="cat-body">
+                    <h3>
+                      {cat.title} <span>{cat.cityTag}</span>
+                    </h3>
+                    <p>{cat.subtitle}</p>
+                    <span className="cat-cta">
+                      Agendar servicio{" "}
+                      <ArrowRight
+                        size={15}
+                        strokeWidth={1.9}
+                        className="btn-arrow"
+                        aria-hidden="true"
+                      />
+                    </span>
+                  </div>
+                </a>
+              ))}
+            </div>
+          </div>
+        </section>
+
+        {/* 7. MARCAS + LOGO REMASTERIZADO DEL CLIENTE (SIN WHIRLPOOL) */}
+        <section id="marcas" className="section marcas">
+          
+          <div className="container">
+            <div className="section-head center" data-reveal="true">
+              <div className="seal-figure">
+                <Image
+                  src="/images/logo-punto-tecnico.webp"
+                  alt="Insignia oficial de Punto Técnico — Lavadoras y Secadoras"
+                  width={260}
+                  height={260}
+                  unoptimized
+                  loading="lazy"
+                  className="service-seal-img"
+                />
+              </div>
+
+              <span className="sena-badge">
+                <ShieldCheck size={16} strokeWidth={1.9} aria-hidden="true" />
+                Servicio técnico independiente · Certificado por el SENA · Todas
+                las marcas
+              </span>
+              <span className="eyebrow">Marcas que reparamos</span>
+              <h2>Expertos en lavadoras de todas las marcas</h2>
+              <p>
+                Reparamos y damos mantenimiento a lavadoras y secadoras de estas
+                marcas, con repuestos originales y compatibles.
+              </p>
+            </div>
+
+            <div className="brand-logo-grid" data-reveal="true">
+              {BRANDS.map((brand) => (
+                <span key={brand.id} className="brand-logo" title={brand.name}>
+                  <BrandMark id={brand.id} />
+                </span>
+              ))}
+            </div>
+
+            <p className="legal-note" data-reveal="true">
+              <span className="legal-icon">
+                <ShieldCheck size={18} strokeWidth={1.9} aria-hidden="true" />
+              </span>
+              <span>
+                <strong>Servicio independiente.</strong> No somos técnicos
+                oficiales ni estamos afiliados con estas marcas. Los logotipos y
+                nombres se usan únicamente para identificar los equipos que
+                reparamos y pertenecen a sus respectivos titulares.
+              </span>
             </p>
           </div>
-        </div>
-      </section>
+        </section>
 
-      {/* DESKTOP FLOATING WHATSAPP BUTTON */}
+        {/* 8. PROCESO (5 PASOS) */}
+        <section id="proceso" className="section section-alt">
+          <div className="container">
+            <div className="section-head center" data-reveal="true">
+              <span className="eyebrow">Así funciona</span>
+              <h2>De tu mensaje a tu lavadora funcionando, en 5 pasos</h2>
+            </div>
+
+            <div className="steps">
+              {PROCESS_STEPS.map((step) => (
+                <article key={step.num} className="step" data-reveal="true">
+                  <span className="step-num">{step.num}</span>
+                  <h3>{step.title}</h3>
+                  <p>{step.description}</p>
+                </article>
+              ))}
+            </div>
+          </div>
+        </section>
+
+        {/* 9. COMPRA Y VENTA */}
+        <section id="compra-venta" className="section">
+          <div className="container">
+            <div className="section-head" data-reveal="true">
+              <span className="eyebrow">Compra y venta</span>
+              <h2>Si ya no conviene repararla, te la compramos</h2>
+              <p>
+                Compramos tu lavadora usada, aunque esté dañada, o la recibimos
+                como parte de pago. También tenemos reacondicionadas con
+                garantía.
+              </p>
+            </div>
+
+            <div className="split">
+              <article className="deal-card deal-dark" data-reveal="true">
+                <div className="deal-media">
+                  <Image
+                    src="/images/compra-lavadora.webp"
+                    alt="Técnico evaluando una lavadora usada para comprarla"
+                    width={800}
+                    height={450}
+                    unoptimized
+                    loading="lazy"
+                  />
+                </div>
+                <span className="deal-icon">
+                  <Banknote size={26} strokeWidth={1.9} aria-hidden="true" />
+                </span>
+                <span className="deal-tag">Compra</span>
+                <h3>Vende tu lavadora usada</h3>
+                <p>
+                  La evaluamos, te damos un precio justo y la recogemos a
+                  domicilio. Sirve incluso si ya no enciende o tiene fallas
+                  mecánicas.
+                </p>
+                <a
+                  className="btn btn-invert"
+                  href={buildWhatsAppUrl(
+                    "Hola Punto Técnico, quiero vender mi lavadora usada."
+                  )}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                >
+                  Cotizar mi lavadora{" "}
+                  <ArrowRight
+                    size={16}
+                    strokeWidth={1.9}
+                    className="btn-arrow"
+                    aria-hidden="true"
+                  />
+                </a>
+              </article>
+
+              <article
+                className="deal-card deal-light"
+                data-reveal="true"
+                style={{ ["--d" as string]: "120ms" }}
+              >
+                <div className="deal-media">
+                  <Image
+                    src="/images/tambor-lavadora.webp"
+                    alt="Tambor de lavadora revisado y probado"
+                    width={800}
+                    height={450}
+                    unoptimized
+                    loading="lazy"
+                  />
+                </div>
+                <span className="deal-icon">
+                  <Truck size={26} strokeWidth={1.9} aria-hidden="true" />
+                </span>
+                <span className="deal-tag">Venta</span>
+                <h3>Lavadoras reacondicionadas</h3>
+                <p>
+                  Unidades revisadas, con repuestos nuevos y garantía. Te la
+                  llevamos e instalamos en tu casa.
+                </p>
+                <a
+                  className="btn btn-primary"
+                  href={buildWhatsAppUrl(
+                    "Hola Punto Técnico, me interesa una lavadora reacondicionada."
+                  )}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                >
+                  Ver disponibles{" "}
+                  <ArrowRight
+                    size={16}
+                    strokeWidth={1.9}
+                    className="btn-arrow"
+                    aria-hidden="true"
+                  />
+                </a>
+              </article>
+            </div>
+          </div>
+        </section>
+
+        {/* 10. TESTIMONIOS */}
+        <section id="testimonios" className="section section-alt">
+          <div className="container">
+            <div className="section-head center" data-reveal="true">
+              <span className="eyebrow">Testimonios</span>
+              <h2>Lo que dicen quienes ya nos llamaron</h2>
+            </div>
+
+            <div className="testi-grid">
+              {TESTIMONIALS.map((t) => (
+                <article key={t.name} className="testi-card" data-reveal="true">
+                  <div className="stars" aria-label="Calificación de 5 estrellas">
+                    {Array.from({ length: 5 }).map((_, i) => (
+                      <Star
+                        key={i}
+                        size={16}
+                        fill="currentColor"
+                        strokeWidth={0}
+                        aria-hidden="true"
+                      />
+                    ))}
+                  </div>
+                  <blockquote>{t.quote}</blockquote>
+                  <div className="testi-foot">
+                    <span className="avatar">{t.initials}</span>
+                    <div>
+                      <strong>{t.name}</strong>
+                      <span className="verified">
+                        <Check size={12} strokeWidth={2} aria-hidden="true" />
+                        Cliente verificado
+                      </span>
+                    </div>
+                  </div>
+                </article>
+              ))}
+            </div>
+
+            <p className="testi-note">
+              Testimonios de ejemplo para esta versión de prueba.
+            </p>
+          </div>
+        </section>
+
+        {/* 11. PREGUNTAS FRECUENTES */}
+        <section id="faq" className="section">
+          <div className="container">
+            <div className="section-head center" data-reveal="true">
+              <span className="eyebrow">Preguntas frecuentes</span>
+              <h2>Resolvemos tus dudas antes de que llames</h2>
+            </div>
+
+            <div className="faq-list">
+              {FAQS.map((faq) => (
+                <details key={faq.question} data-reveal="true">
+                  <summary>{faq.question}</summary>
+                  <p>{faq.answer}</p>
+                </details>
+              ))}
+            </div>
+          </div>
+        </section>
+
+        {/* 12. CONTACTO + FORMULARIO + CTA FINAL */}
+        <section id="contacto" className="section section-alt">
+          <div className="container">
+            <div className="section-head" data-reveal="true">
+              <span className="eyebrow">Contacto</span>
+              <h2>Agenda tu servicio hoy</h2>
+              <p>
+                Escríbenos por WhatsApp o déjanos tus datos y te contactamos
+                para confirmar la visita.
+              </p>
+            </div>
+
+            <div className="contact-grid">
+              <aside className="contact-info" data-reveal="true">
+                <h3>Hablemos de tu lavadora</h3>
+                <p>
+                  Respondemos rápido por WhatsApp y coordinamos la visita a
+                  domicilio.
+                </p>
+
+                <a className="info-row" href={siteConfig.phoneHref}>
+                  <span className="info-icon">
+                    <Phone size={19} strokeWidth={1.9} aria-hidden="true" />
+                  </span>
+                  <span>
+                    <span className="info-label">Llámanos</span>
+                    {siteConfig.phoneDisplay}
+                  </span>
+                </a>
+
+                <a
+                  className="info-row"
+                  href={defaultWhatsAppUrl}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                >
+                  <span className="info-icon">
+                    <WhatsAppIcon size={19} />
+                  </span>
+                  <span>
+                    <span className="info-label">WhatsApp</span>
+                    {siteConfig.phoneDisplay}
+                  </span>
+                </a>
+
+                <div className="info-row">
+                  <span className="info-icon">
+                    <Clock size={19} strokeWidth={1.9} aria-hidden="true" />
+                  </span>
+                  <span>
+                    <span className="info-label">Horario</span>
+                    {siteConfig.scheduleDisplay}
+                  </span>
+                </div>
+
+                <div className="info-row">
+                  <span className="info-icon">
+                    <MapPin size={19} strokeWidth={1.9} aria-hidden="true" />
+                  </span>
+                  <span>
+                    <span className="info-label">Cobertura</span>
+                    {siteConfig.city}
+                  </span>
+                </div>
+
+                <span className="seal">
+                  <ShieldCheck size={15} strokeWidth={1.9} aria-hidden="true" />
+                  Servicio independiente — no somos técnicos oficiales
+                </span>
+              </aside>
+
+              <ContactForm />
+            </div>
+
+            <div className="cta-panel" data-reveal="true">
+              <div className="cta-grid">
+                <div>
+                  <h2>¿Tu lavadora dejó de funcionar?</h2>
+                  <p>
+                    Escríbenos hoy mismo: te respondemos por WhatsApp, agendamos
+                    la visita y te damos el presupuesto antes de reparar.
+                  </p>
+                </div>
+                <div className="cta-actions">
+                  <a
+                    className="btn btn-invert"
+                    href={defaultWhatsAppUrl}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                  >
+                    <WhatsAppIcon size={19} />
+                    Escribir por WhatsApp
+                  </a>
+                  <a className="btn btn-ghost" href={siteConfig.phoneHref}>
+                    <Phone size={18} strokeWidth={1.9} aria-hidden="true" />
+                    Llamar al {siteConfig.phoneDisplay}
+                  </a>
+                </div>
+              </div>
+            </div>
+          </div>
+        </section>
+      </main>
+
+      {/* 13. FOOTER */}
+      <footer className="footer">
+        <div className="container">
+          <div className="footer-grid">
+            <div>
+              <div className="brand footer-brand">
+                <Image
+                  src="/images/logo-punto-tecnico-sm.webp"
+                  alt="Logo Punto Técnico"
+                  width={56}
+                  height={56}
+                  unoptimized
+                  loading="lazy"
+                  className="brand-logo-img"
+                />
+                <span className="brand-text">
+                  <span className="brand-name">
+                    PUNTO <b>TÉCNICO</b>
+                  </span>
+                  <span className="brand-sub">
+                    Reparación, compra y venta de lavadoras
+                  </span>
+                </span>
+              </div>
+              <p className="footer-desc">
+                Servicio técnico independiente especializado en lavadoras y
+                secadoras: reparación a domicilio, mantenimiento, compra de
+                usadas y venta de reacondicionadas con garantía.
+              </p>
+            </div>
+
+            <div>
+              <h4>Servicios</h4>
+              <div className="footer-links">
+                <a href="#servicios">Reparación de lavadoras</a>
+                <a href="#compra-venta">Compra y venta</a>
+                <a href="#proceso">Cómo funciona</a>
+                <a href="#contacto">Agendar visita</a>
+              </div>
+            </div>
+
+            <div>
+              <h4>Contacto</h4>
+              <div className="footer-links">
+                <a href={siteConfig.phoneHref}>{siteConfig.phoneDisplay}</a>
+                <a
+                  href={defaultWhatsAppUrl}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                >
+                  WhatsApp
+                </a>
+                <a href="#contacto">Formulario de contacto</a>
+              </div>
+            </div>
+          </div>
+
+          
+
+          <p className="footer-legal">
+            Punto Técnico es un servicio técnico independiente. No somos
+            técnicos oficiales ni tenemos afiliación con Samsung, LG, Mabe,
+            Haceb, Electrolux, Daewoo, Bosch ni Whirlpool. Las marcas
+            mencionadas son propiedad de sus respectivos titulares y se usan
+            únicamente para describir los equipos que reparamos.
+          </p>
+
+          <div className="footer-bottom">
+            <span>
+              © {new Date().getFullYear()} {siteConfig.businessName}. Todos los
+              derechos reservados.
+            </span>
+            <span className="indep">
+              <ShieldCheck size={14} strokeWidth={1.9} aria-hidden="true" />
+              Servicio independiente — no somos técnicos oficiales
+            </span>
+            <a className="footer-top-link" href="#top">
+              Volver arriba
+            </a>
+          </div>
+        </div>
+      </footer>
+
+      {/* FLOATING WHATSAPP BUTTON */}
       <a
+        className="wa-float"
         href={defaultWhatsAppUrl}
         target="_blank"
         rel="noopener noreferrer"
-        aria-label="Cotizar por WhatsApp"
-        className="fixed right-5 bottom-5 z-40 hidden items-center gap-2 rounded-full bg-emerald-600 px-5 py-3.5 text-sm font-extrabold text-white shadow-xl shadow-emerald-950/25 transition hover:scale-[1.03] hover:bg-emerald-700 md:inline-flex"
+        aria-label="Escribir por WhatsApp"
       >
-        <MessageCircle className="h-5 w-5" aria-hidden="true" />
-        <span>Cotizar por WhatsApp</span>
+        <WhatsAppIcon size={28} />
       </a>
-
-      {/* MOBILE STICKY CONVERSION BAR */}
-      <div className="fixed inset-x-0 bottom-0 z-40 border-t border-slate-200 bg-white/95 px-4 py-2.5 backdrop-blur-md md:hidden">
-        <div className="mx-auto grid max-w-md grid-cols-2 gap-2.5">
-          <a
-            href={siteConfig.phoneHref}
-            className="inline-flex items-center justify-center gap-2 rounded-xl border border-slate-300 bg-white px-3 py-3 text-sm font-extrabold text-blue-950 shadow-2xs transition active:scale-[0.98]"
-          >
-            <Phone className="h-4 w-4 text-amber-600" aria-hidden="true" />
-            Llamar ahora
-          </a>
-          <a
-            href={defaultWhatsAppUrl}
-            target="_blank"
-            rel="noopener noreferrer"
-            className="inline-flex items-center justify-center gap-2 rounded-xl bg-emerald-600 px-3 py-3 text-sm font-extrabold text-white shadow-sm transition active:scale-[0.98]"
-          >
-            <MessageCircle className="h-4 w-4" aria-hidden="true" />
-            WhatsApp
-          </a>
-        </div>
-      </div>
     </div>
   );
 }

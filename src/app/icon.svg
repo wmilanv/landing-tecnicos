@@ -1,7 +1,9 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 48 48" fill="none">
-  <rect width="48" height="48" rx="12" fill="#0B1F4B"/>
-  <rect x="2" y="2" width="44" height="44" rx="10" stroke="#F59E0B" stroke-opacity="0.35" stroke-width="1.5"/>
-  <circle cx="24" cy="24" r="13.5" stroke="#38BDF8" stroke-opacity="0.35" stroke-width="2"/>
-  <path d="M14.5 24A9.5 9.5 0 0 1 24 14.5" stroke="#FBBF24" stroke-width="2.4" stroke-linecap="round"/>
-  <path d="M31.4 16.6a5.4 5.4 0 0 1-7.1 7.1l-6.6 6.6a1.9 1.9 0 0 1-2.7-2.7l6.6-6.6a5.4 5.4 0 0 1 7.1-7.1l-2.8 2.8 2.7 2.7 2.8-2.8Z" stroke="#FBBF24" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round"/>
+  <rect width="48" height="48" rx="13" fill="#0b4f9e"/>
+  <rect x="12" y="8" width="24" height="32" rx="4.5" fill="#ffffff"/>
+  <rect x="15" y="11" width="6" height="2.4" rx="1.2" fill="#149fc9"/>
+  <circle cx="28.5" cy="12.2" r="1.5" fill="#94a3b8"/>
+  <rect x="14.5" y="16" width="19" height="1.4" fill="#e2e8f0"/>
+  <circle cx="24" cy="29" r="7.5" fill="#e6f2fa" stroke="#0b4f9e" stroke-width="2"/>
+  <path d="M19.5 29c1.5-1.9 3.5-1.9 5 0s3.5 1.9 5 0" stroke="#0b4f9e" stroke-width="1.7" stroke-linecap="round"/>
 </svg>

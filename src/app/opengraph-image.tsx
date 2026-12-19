@@ -3,7 +3,7 @@ import { siteConfig } from "@/lib/site-config";
 
 export const dynamic = "force-static";
 
-export const alt = `${siteConfig.businessName} — Reparación de lavadoras, neveras y secadoras Whirlpool y línea blanca en ${siteConfig.city}`;
+export const alt = `${siteConfig.businessName} — Reparación y venta de lavadoras a domicilio en ${siteConfig.city}`;
 export const size = {
   width: 1200,
   height: 630,
@@ -22,7 +22,7 @@ export default function OpenGraphImage() {
           justifyContent: "space-between",
           padding: "56px 64px",
           background:
-            "linear-gradient(135deg, #071330 0%, #0f172a 55%, #0c2356 100%)",
+            "linear-gradient(125deg, #041d3a 0%, #0a417c 50%, #0f6fb8 100%)",
           color: "#ffffff",
           fontFamily: "sans-serif",
         }}
@@ -37,26 +37,26 @@ export default function OpenGraphImage() {
           <div style={{ display: "flex", alignItems: "center", gap: "16px" }}>
             <div
               style={{
-                width: "54px",
-                height: "54px",
-                borderRadius: "14px",
-                background: "#f59e0b",
-                color: "#0b1f4b",
+                width: "56px",
+                height: "56px",
+                borderRadius: "16px",
+                background: "#ffffff",
+                color: "#0b4f9e",
                 display: "flex",
                 alignItems: "center",
                 justifyContent: "center",
-                fontSize: "28px",
+                fontSize: "26px",
                 fontWeight: 900,
               }}
             >
-              ST
+              PT
             </div>
             <div style={{ display: "flex", flexDirection: "column" }}>
-              <span style={{ fontSize: "24px", fontWeight: 800 }}>
-                {siteConfig.businessName}
+              <span style={{ fontSize: "26px", fontWeight: 800 }}>
+                {siteConfig.businessName.toUpperCase()}
               </span>
-              <span style={{ fontSize: "16px", color: "#94a3b8" }}>
-                Servicio técnico independiente a domicilio
+              <span style={{ fontSize: "16px", color: "#cfe8f6" }}>
+                Servicio técnico independiente de lavadoras
               </span>
             </div>
           </div>
@@ -66,9 +66,9 @@ export default function OpenGraphImage() {
               display: "flex",
               padding: "10px 20px",
               borderRadius: "999px",
-              border: "1px solid rgba(251, 191, 36, 0.4)",
-              background: "rgba(251, 191, 36, 0.12)",
-              color: "#fcd34d",
+              border: "1px solid rgba(108, 214, 238, 0.45)",
+              background: "rgba(108, 214, 238, 0.14)",
+              color: "#a9edff",
               fontSize: "18px",
               fontWeight: 700,
             }}
@@ -82,26 +82,26 @@ export default function OpenGraphImage() {
             style={{
               fontSize: "58px",
               fontWeight: 800,
-              lineHeight: 1.1,
+              lineHeight: 1.08,
               letterSpacing: "-0.02em",
               display: "flex",
               flexWrap: "wrap",
             }}
           >
-            <span>Reparación especializada de&nbsp;</span>
-            <span style={{ color: "#fbbf24" }}>Whirlpool</span>
-            <span>&nbsp;y línea blanca</span>
+            <span>Reparación y mantenimiento de&nbsp;</span>
+            <span style={{ color: "#6cd6ee" }}>lavadoras</span>
+            <span>&nbsp;a domicilio</span>
           </div>
           <div
             style={{
               fontSize: "24px",
-              color: "#cbd5e1",
+              color: "#e6f2fa",
               lineHeight: 1.4,
               maxWidth: "960px",
             }}
           >
-            Lavadoras, neveras No Frost y secadoras. Diagnóstico en tu hogar,
-            presupuesto claro antes de reparar y garantía por escrito.
+            Diagnóstico el mismo día, presupuesto antes de reparar y garantía
+            por escrito. Compra de usadas y venta de reacondicionadas.
           </div>
         </div>
 
@@ -110,10 +110,10 @@ export default function OpenGraphImage() {
             display: "flex",
             alignItems: "center",
             justifyContent: "space-between",
-            borderTop: "1px solid rgba(255,255,255,0.16)",
+            borderTop: "1px solid rgba(255,255,255,0.18)",
             paddingTop: "24px",
             fontSize: "20px",
-            color: "#e2e8f0",
+            color: "#e6f2fa",
           }}
         >
           <div style={{ display: "flex", gap: "32px", alignItems: "center" }}>
@@ -123,10 +123,10 @@ export default function OpenGraphImage() {
                   width: "10px",
                   height: "10px",
                   borderRadius: "999px",
-                  background: "#34d399",
+                  background: "#6cd6ee",
                 }}
               />
-              <span>Visitas el mismo día</span>
+              <span>Todas las marcas</span>
             </div>
             <div style={{ display: "flex", alignItems: "center", gap: "10px" }}>
               <div
@@ -134,7 +134,7 @@ export default function OpenGraphImage() {
                   width: "10px",
                   height: "10px",
                   borderRadius: "999px",
-                  background: "#34d399",
+                  background: "#6cd6ee",
                 }}
               />
               <span>Garantía por escrito</span>
@@ -145,13 +145,13 @@ export default function OpenGraphImage() {
                   width: "10px",
                   height: "10px",
                   borderRadius: "999px",
-                  background: "#34d399",
+                  background: "#6cd6ee",
                 }}
               />
-              <span>Diagnóstico abonable</span>
+              <span>Compra y venta</span>
             </div>
           </div>
-          <span style={{ color: "#34d399", fontWeight: 800 }}>
+          <span style={{ color: "#25d366", fontWeight: 800 }}>
             Tel: {siteConfig.phoneDisplay}
           </span>
         </div>

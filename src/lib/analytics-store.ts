@@ -11,6 +11,7 @@ export interface QuoteLeadRecord {
   id: string;
   timestamp: string;
   appliance: string;
+  brand?: string;
   issue: string;
   neighborhood: string;
   urgency: string;
@@ -39,6 +40,7 @@ export interface AnalyticsData {
   };
   sources: Record<string, number>;
   appliances: Record<string, number>;
+  brands: Record<string, number>;
   neighborhoods: Record<string, number>;
   daily: Record<string, DailyBucket>;
   recentQuotes: QuoteLeadRecord[];
@@ -49,6 +51,7 @@ export interface TrackPayload {
   source: string;
   device: "mobile" | "desktop";
   appliance?: string;
+  brand?: string;
   issue?: string;
   neighborhood?: string;
   urgency?: string;
@@ -82,6 +85,7 @@ function createEmptyAnalytics(): AnalyticsData {
     },
     sources: {},
     appliances: {},
+    brands: {},
     neighborhoods: {},
     daily: {},
     recentQuotes: [],
@@ -186,6 +190,7 @@ function mergeWithDefaults(parsed: unknown): AnalyticsData {
     sources: obj.sources && typeof obj.sources === "object" ? obj.sources : {},
     appliances:
       obj.appliances && typeof obj.appliances === "object" ? obj.appliances : {},
+    brands: obj.brands && typeof obj.brands === "object" ? obj.brands : {},
     neighborhoods:
       obj.neighborhoods && typeof obj.neighborhoods === "object"
         ? obj.neighborhoods
@@ -259,18 +264,21 @@ export async function recordEvent(payload: TrackPayload): Promise<void> {
     data.totals.quotes += 1;
     bucket.quotes += 1;
 
-    const appliance = payload.appliance || "Lavadora";
+    const appliance = payload.appliance || "Reparación de lavadora";
+    const brand = payload.brand || "Otra marca";
     const issue = payload.issue || "Revisión general";
     const neighborhood = payload.neighborhood || "Por confirmar";
     const urgency = payload.urgency || "Hoy mismo";
 
     incrementCounter(data.appliances, appliance, 20);
+    incrementCounter(data.brands, brand, 20);
     incrementCounter(data.neighborhoods, neighborhood, 50);
 
     data.recentQuotes.unshift({
       id: `${Date.now().toString(36)}-${Math.random().toString(36).slice(2, 7)}`,
       timestamp: now.toISOString(),
       appliance,
+      brand,
       issue,
       neighborhood,
       urgency,

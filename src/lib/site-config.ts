@@ -1,27 +1,50 @@
-export type ApplianceType =
-  | "Lavadora"
-  | "Nevera / Nevecón"
-  | "Secadora"
-  | "Torre de lavado";
-
 export interface ServiceItem {
   id: string;
-  icon: "washer" | "fridge" | "dryer";
-  badge: string;
+  index: string;
+  featured?: boolean;
+  badge?: string;
+  icon: "washer" | "droplets" | "wrench" | "wind" | "banknote" | "truck";
   title: string;
-  appliance: ApplianceType;
-  image: string;
-  imageAlt: string;
   description: string;
-  items: string[];
+  tags?: string[];
+  whatsappMessage: string;
 }
 
-export interface CommonIssue {
+export interface CategoryItem {
   id: string;
-  appliance: ApplianceType;
-  tag: string;
   title: string;
-  hint: string;
+  cityTag: string;
+  subtitle: string;
+  image: string;
+  imageAlt: string;
+  whatsappMessage: string;
+}
+
+export type BrandId =
+  | "samsung"
+  | "lg"
+  | "mabe"
+  | "haceb"
+  | "electrolux"
+  | "daewoo"
+  | "bosch"
+  | "whirlpool";
+
+export interface BrandItem {
+  id: BrandId;
+  name: string;
+}
+
+export interface ProcessStep {
+  num: string;
+  title: string;
+  description: string;
+}
+
+export interface TestimonialItem {
+  initials: string;
+  name: string;
+  quote: string;
 }
 
 export interface FaqItem {
@@ -65,16 +88,15 @@ export function serializeJsonLd(data: unknown): string {
 }
 
 const rawBusinessName =
-  process.env.NEXT_PUBLIC_BUSINESS_NAME?.trim() ||
-  "Servicio Técnico Línea Blanca";
+  process.env.NEXT_PUBLIC_BUSINESS_NAME?.trim() || "Punto Técnico";
 const rawCity =
-  process.env.NEXT_PUBLIC_CITY?.trim() || "Bogotá y alrededores";
+  process.env.NEXT_PUBLIC_CITY?.trim() || "Bogotá y municipios cercanos";
 const rawWhatsapp = sanitizeDigits(
-  process.env.NEXT_PUBLIC_WHATSAPP || "573000000000",
-  "573000000000"
+  process.env.NEXT_PUBLIC_WHATSAPP || "573144572579",
+  "573144572579"
 );
 const rawPhoneDisplay =
-  process.env.NEXT_PUBLIC_PHONE_DISPLAY?.trim() || "300 000 0000";
+  process.env.NEXT_PUBLIC_PHONE_DISPLAY?.trim() || "314 457 2579";
 const vercelFallbackUrl = process.env.VERCEL_PROJECT_PRODUCTION_URL
   ? `https://${process.env.VERCEL_PROJECT_PRODUCTION_URL}`
   : process.env.VERCEL_URL
@@ -93,8 +115,7 @@ export const siteConfig = {
   phoneHref: `tel:+${rawWhatsapp}`,
   siteUrl: rawSiteUrl,
   isDemoMode,
-  scheduleDisplay: "Lunes a Sábado · 7:30 a.m. a 7:00 p.m.",
-  responseTime: "Respuesta en menos de 10 min",
+  scheduleDisplay: "Lunes a sábado",
 } as const;
 
 export function buildWhatsAppUrl(message: string): string {
@@ -104,186 +125,220 @@ export function buildWhatsAppUrl(message: string): string {
 }
 
 export const defaultWhatsAppUrl = buildWhatsAppUrl(
-  "Hola, necesito solicitar una visita técnica a domicilio para revisar un electrodoméstico."
+  "Hola Punto Técnico, necesito servicio para mi lavadora."
 );
+
+export const BRANDS: BrandItem[] = [
+  { id: "samsung", name: "Samsung" },
+  { id: "lg", name: "LG" },
+  { id: "mabe", name: "Mabe" },
+  { id: "haceb", name: "Haceb" },
+  { id: "electrolux", name: "Electrolux" },
+  { id: "daewoo", name: "Daewoo" },
+  { id: "bosch", name: "Bosch" },
+  { id: "whirlpool", name: "Whirlpool" },
+];
+
+export const FORM_SERVICES = [
+  "Reparación de lavadora",
+  "Mantenimiento preventivo",
+  "Instalación de lavadora",
+  "Reparación de secadora",
+  "Comprar lavadora usada",
+  "Lavadora reacondicionada",
+] as const;
 
 export const SERVICES: ServiceItem[] = [
   {
-    id: "lavadoras",
+    id: "reparacion",
+    index: "01",
+    featured: true,
+    badge: "Servicio principal",
     icon: "washer",
-    badge: "Carga superior y frontal",
-    title: "Lavadoras Whirlpool y Línea Blanca",
-    appliance: "Lavadora",
-    image: "/images/servicio-lavadoras.webp",
-    imageAlt:
-      "Lavadora moderna de carga frontal en zona de lavandería limpia lista para mantenimiento y reparación a domicilio",
+    title: "Reparación de lavadoras",
     description:
-      "Diagnóstico y reparación de fallas en centrifugado, drenaje, transmisión, tarjetas electrónicas, electroválvulas y códigos de error.",
-    items: [
-      "Carga superior, carga frontal y sistemas digitales Inverter",
-      "Cambio de bombas de drenaje, correas, rodamientos y amortiguadores",
-      "Mantenimiento preventivo y desinfección interna de tina",
-    ],
+      "Fallas eléctricas, mecánicas y de electrónica. Todas las marcas y modelos, con diagnóstico a domicilio el mismo día.",
+    tags: ["Todas las marcas", "Diagnóstico el mismo día", "Garantía escrita"],
+    whatsappMessage: "Hola Punto Técnico, necesito reparar mi lavadora.",
   },
   {
-    id: "neveras",
-    icon: "fridge",
-    badge: "No Frost y Nevecones",
-    title: "Neveras y Nevecones No Frost",
-    appliance: "Nevera / Nevecón",
-    image: "/images/servicio-neveras.webp",
-    imageAlt:
-      "Nevera nevecón No Frost de acero inoxidable en cocina moderna atendida por servicio técnico a domicilio",
+    id: "mantenimiento",
+    index: "02",
+    icon: "droplets",
+    title: "Mantenimiento preventivo",
     description:
-      "Atención prioritaria cuando el equipo deja de enfriar, congela en exceso, presenta fugas de agua o fallas en sensores y tarjetas.",
-    items: [
-      "Detección de fugas y recarga técnica de gas refrigerante",
-      "Reemplazo de sensores, bimetal, resistencias y ventiladores",
-      "Diagnóstico de compresores, relés y tarjetas electrónicas",
-    ],
+      "Limpieza profunda de tambor, filtros y bomba para evitar fallas y malos olores.",
+    whatsappMessage:
+      "Hola Punto Técnico, quiero mantenimiento para mi lavadora.",
+  },
+  {
+    id: "instalacion",
+    index: "03",
+    icon: "wrench",
+    title: "Instalación y nivelación",
+    description:
+      "Instalación correcta, conexiones de agua y desagüe, y prueba de funcionamiento.",
+    whatsappMessage: "Hola Punto Técnico, necesito instalar una lavadora.",
   },
   {
     id: "secadoras",
-    icon: "dryer",
-    badge: "Gas y Eléctricas",
-    title: "Secadoras y Torres de Lavado",
-    appliance: "Secadora",
-    image: "/images/servicio-secadoras.webp",
-    imageAlt:
-      "Torre de lavado y secadora residencial moderna en espacio limpio para diagnóstico y reparación técnica",
+    index: "04",
+    icon: "wind",
+    title: "Reparación de secadoras",
     description:
-      "Solución segura para secadoras a gas o eléctricas que no calientan, no giran, emiten ruidos anormales o se apagan antes de terminar.",
-    items: [
-      "Cambio de ignitores, válvulas de gas, resistencias y termostatos",
-      "Limpieza profunda de ductos de pelusa y cambio de poleas",
-      "Calibración de sensores de temperatura, humedad y seguridad",
-    ],
+      "Secadoras de carga frontal y superior. Diagnóstico y repuestos con garantía.",
+    whatsappMessage: "Hola Punto Técnico, necesito reparar mi secadora.",
+  },
+  {
+    id: "compra",
+    index: "05",
+    icon: "banknote",
+    title: "Compramos tu lavadora",
+    description:
+      "Si ya no conviene repararla, la compramos o la recibimos como parte de pago.",
+    whatsappMessage:
+      "Hola Punto Técnico, quiero vender mi lavadora usada.",
+  },
+  {
+    id: "reacondicionadas",
+    index: "06",
+    icon: "truck",
+    title: "Reacondicionadas con garantía",
+    description:
+      "Lavadoras revisadas, probadas y entregadas a domicilio con garantía escrita.",
+    whatsappMessage:
+      "Hola Punto Técnico, me interesa una lavadora reacondicionada.",
   },
 ];
 
-export const COMPATIBLE_BRANDS = [
-  "Whirlpool",
-  "Mabe",
-  "LG",
-  "Samsung",
-  "Haceb",
-  "Challenger",
-  "Electrolux",
-  "Frigidaire",
-] as const;
+export const CATEGORIES: CategoryItem[] = [
+  {
+    id: "nevecones",
+    title: "Mantenimiento de nevecones",
+    cityTag: "Bogotá",
+    subtitle: "Reparación de nevecones Bogotá",
+    image: "/images/cat-nevecon.webp",
+    imageAlt: "Nevecón side by side de dos puertas en una cocina",
+    whatsappMessage:
+      "Hola Punto Técnico, necesito servicio para mi nevecón en Bogotá.",
+  },
+  {
+    id: "lavadoras-secadoras",
+    title: "Lavadoras y secadoras",
+    cityTag: "Bogotá",
+    subtitle: "Reparación de lavadoras y secadoras Bogotá",
+    image: "/images/cat-lavaseca.webp",
+    imageAlt: "Torre de lavadora y secadora apiladas",
+    whatsappMessage:
+      "Hola Punto Técnico, necesito servicio para mi lavadora o secadora en Bogotá.",
+  },
+  {
+    id: "neveras",
+    title: "Mantenimiento de neveras",
+    cityTag: "Bogotá",
+    subtitle: "Reparación de neveras Bogotá",
+    image: "/images/cat-nevera.webp",
+    imageAlt: "Nevera vertical de dos puertas en una cocina",
+    whatsappMessage:
+      "Hola Punto Técnico, necesito servicio para mi nevera en Bogotá.",
+  },
+  {
+    id: "estufas",
+    title: "Mantenimiento de estufas",
+    cityTag: "Bogotá",
+    subtitle: "Reparación de estufas Bogotá",
+    image: "/images/cat-estufa.webp",
+    imageAlt: "Estufa con horno en una cocina",
+    whatsappMessage:
+      "Hola Punto Técnico, necesito servicio para mi estufa en Bogotá.",
+  },
+];
 
-export const COMMON_ISSUES: CommonIssue[] = [
+export const PROCESS_STEPS: ProcessStep[] = [
   {
-    id: "no-centrifuga",
-    appliance: "Lavadora",
-    tag: "Lavadora",
-    title: "Llena agua pero no lava ni centrifuga",
-    hint: "Posible falla en actuador, bomba de drenaje o transmisión.",
+    num: "1",
+    title: "Contáctanos",
+    description: "Escríbenos por WhatsApp o llámanos y cuéntanos la falla.",
   },
   {
-    id: "codigo-error",
-    appliance: "Lavadora",
-    tag: "Panel digital",
-    title: "Aparecen códigos de error o luces parpadeando",
-    hint: "Requiere escaneo de tarjeta, seguro de tapa o sensores.",
+    num: "2",
+    title: "Agendamos",
+    description: "Coordinamos el día y la hora de la visita a domicilio.",
   },
   {
-    id: "no-enfria-abajo",
-    appliance: "Nevera / Nevecón",
-    tag: "Nevera",
-    title: "Congela arriba pero no enfría abajo",
-    hint: "Suele deberse a sistema de descongelación, ducto o ventilador.",
+    num: "3",
+    title: "Diagnóstico",
+    description: "Revisamos la lavadora y te explicamos la falla.",
   },
   {
-    id: "ruido-vibracion",
-    appliance: "Lavadora",
-    tag: "Lavadora",
-    title: "Ruidos fuertes o golpes al exprimir",
-    hint: "Desgaste de varillas de suspensión, balineras o desbalance.",
+    num: "4",
+    title: "Presupuesto",
+    description: "Apruebas el presupuesto antes de reparar. Sin sorpresas.",
   },
   {
-    id: "secadora-sin-calor",
-    appliance: "Secadora",
-    tag: "Secadora",
-    title: "Gira normal pero no genera calor",
-    hint: "Falla frecuente en termofusible, ignitor o resistencia.",
+    num: "5",
+    title: "Garantía",
+    description:
+      "Entregamos tu lavadora funcionando y con garantía por escrito.",
+  },
+];
+
+export const TESTIMONIALS: TestimonialItem[] = [
+  {
+    initials: "LM",
+    name: "Luz M.",
+    quote:
+      "Excelente servicio. El técnico llegó puntual, diagnosticó la falla de mi lavadora y la dejó funcionando el mismo día.",
   },
   {
-    id: "fuga-agua",
-    appliance: "Nevera / Nevecón",
-    tag: "Fuga",
-    title: "Bota agua por debajo o acumula escarcha",
-    hint: "Drenaje obstruido, manguera fisurada o sello de puerta.",
+    initials: "CR",
+    name: "Carlos R.",
+    quote:
+      "Muy profesionales. Respetaron el presupuesto inicial y la garantía se cumplió. Recomendados.",
+  },
+  {
+    initials: "PG",
+    name: "Paola G.",
+    quote:
+      "Me compraron una lavadora vieja que ya no funcionaba y me entregaron una reacondicionada con garantía. Todo muy rápido.",
+  },
+];
+
+export const FAQS: FaqItem[] = [
+  {
+    question: "¿Reparan todas las marcas?",
+    answer:
+      "Sí. Trabajamos con Samsung, LG, Mabe, Haceb, Electrolux, Daewoo, Bosch y Whirlpool, entre otras marcas.",
+  },
+  {
+    question: "¿Dan garantía?",
+    answer:
+      "Sí. Las reparaciones se entregan con garantía por escrito para que tengas respaldo total.",
+  },
+  {
+    question: "¿Cobran el diagnóstico?",
+    answer:
+      "El diagnóstico a domicilio tiene un costo que te confirmamos por WhatsApp antes de agendar. Si apruebas la reparación, se descuenta del presupuesto.",
+  },
+  {
+    question: "¿Compran lavadoras dañadas?",
+    answer:
+      "Sí. Compramos lavadoras usadas, incluso si no encienden o tienen fallas mecánicas. Evaluamos el equipo y te damos un precio justo.",
+  },
+  {
+    question: "¿Atienden mi zona?",
+    answer:
+      "Atendemos a domicilio en la ciudad y municipios cercanos. Confirma tu dirección por WhatsApp y te decimos de inmediato si llegamos.",
   },
 ];
 
 export const COVERAGE_ZONES: string[] = [
+  "Bogotá",
   "Usaquén y Cedritos",
+  "Suba y Colina",
   "Chapinero y Teusaquillo",
-  "Suba y Colina Campestre",
-  "Engativá y Normandía",
-  "Fontibón y Modelia",
+  "Engativá y Fontibón",
   "Kennedy y Castilla",
   "Chía y Cajicá",
-  "Soacha y alrededores",
-];
-
-export const PROCESS_STEPS = [
-  {
-    step: "01",
-    title: "Nos cuentas la falla",
-    description:
-      "Indicas el electrodoméstico, el síntoma y tu sector por WhatsApp o en el formulario rápido.",
-  },
-  {
-    step: "02",
-    title: "Visita técnica en tu domicilio",
-    description:
-      "Asignamos un técnico disponible en tu zona para revisar el equipo sin necesidad de trasladarlo.",
-  },
-  {
-    step: "03",
-    title: "Presupuesto exacto antes de reparar",
-    description:
-      "Recibes el diagnóstico claro y el valor total cerrado. Tú decides si autorizas la intervención.",
-  },
-  {
-    step: "04",
-    title: "Reparación, pruebas y garantía escrita",
-    description:
-      "Probamos el equipo funcionando frente a ti y te entregamos respaldo de garantía por escrito.",
-  },
-] as const;
-
-export const FAQS: FaqItem[] = [
-  {
-    question: "¿Son centro oficial de Whirlpool?",
-    answer:
-      "No. Somos un servicio técnico independiente especializado en diagnóstico, mantenimiento y reparación de electrodomésticos Whirlpool y otras marcas de línea blanca. Esto nos permite ofrecer tiempos de respuesta ágiles y atención directa en tu domicilio.",
-  },
-  {
-    question: "¿Qué costo tiene la visita de diagnóstico?",
-    answer:
-      "La visita de diagnóstico tiene una tarifa técnica que te informamos con total transparencia antes de agendar. Si apruebas la cotización de reparación, el valor de la visita se abona al costo total del servicio.",
-  },
-  {
-    question: "¿Los trabajos incluyen garantía?",
-    answer:
-      "Sí. Todas nuestras reparaciones y repuestos instalados cuentan con garantía por escrito sobre el trabajo realizado, además de pruebas de funcionamiento en tu presencia antes de finalizar la visita.",
-  },
-  {
-    question: "¿Pueden atender mi electrodoméstico el mismo día?",
-    answer:
-      "Contamos con técnicos móviles distribuidos por sectores para atender solicitudes el mismo día según disponibilidad de ruta, priorizando casos urgentes como neveras que no enfrían o fugas activas de agua.",
-  },
-  {
-    question: "¿Debo llevar mi lavadora o nevera a un taller?",
-    answer:
-      "En la gran mayoría de los casos no. Más del 90% de los diagnósticos y reparaciones se realizan directamente en tu hogar, evitando traslados riesgosos y demoras innecesarias.",
-  },
-  {
-    question: "¿Qué marcas atienden además de Whirlpool?",
-    answer:
-      "Aunque tenemos amplia experiencia técnica en equipos Whirlpool, también diagnosticamos y reparamos lavadoras, neveras y secadoras de las principales marcas residenciales de línea blanca.",
-  },
+  "Soacha y municipios cercanos",
 ];

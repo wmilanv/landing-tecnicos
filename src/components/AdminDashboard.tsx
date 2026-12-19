@@ -1,6 +1,7 @@
 "use client";
 
 import { useState } from "react";
+import Image from "next/image";
 import {
   BarChart3,
   CheckCircle2,
@@ -16,8 +17,9 @@ import {
   RefreshCw,
   ShieldCheck,
   Smartphone,
+  Tag,
   TrendingUp,
-  Wrench,
+  WashingMachine,
 } from "lucide-react";
 import type { AnalyticsData } from "@/lib/analytics-store";
 
@@ -149,7 +151,8 @@ export default function AdminDashboard({
     if (!data) return;
     const headers = [
       "Fecha",
-      "Electrodomestico",
+      "Servicio",
+      "Marca",
       "Falla",
       "Barrio",
       "Prioridad",
@@ -161,6 +164,7 @@ export default function AdminDashboard({
         timeZone: "America/Bogota",
       }),
       q.appliance,
+      q.brand || "Por confirmar",
       q.issue,
       q.neighborhood,
       q.urgency,
@@ -186,24 +190,39 @@ export default function AdminDashboard({
 
   if (!authenticated) {
     return (
-      <div className="flex min-h-[75vh] items-center justify-center bg-slate-50 px-5 py-16">
-        <div className="w-full max-w-md rounded-2xl border border-slate-200 bg-white p-7 shadow-xl">
-          <div className="flex items-center gap-3">
-            <div className="flex h-11 w-11 items-center justify-center rounded-xl bg-blue-950 text-amber-400">
-              <Lock className="h-5 w-5" aria-hidden="true" />
-            </div>
-            <div>
-              <h1 className="text-lg font-extrabold text-blue-950">
-                Panel de Estadísticas
-              </h1>
-              <p className="text-xs text-slate-500">
-                Acceso privado · {businessName}
-              </p>
-            </div>
+      <div className="relative flex min-h-screen items-center justify-center overflow-hidden bg-gradient-to-br from-[#041d3a] via-[#0a417c] to-[#0f6fb8] px-5 py-16">
+        <div
+          aria-hidden="true"
+          className="pointer-events-none absolute -top-24 -right-24 h-80 w-80 rounded-full bg-[#6cd6ee]/25 blur-3xl"
+        />
+        <div
+          aria-hidden="true"
+          className="pointer-events-none absolute -bottom-24 -left-24 h-80 w-80 rounded-full bg-white/15 blur-3xl"
+        />
+
+        <div className="relative w-full max-w-md rounded-[26px] border border-white/60 bg-white p-7 shadow-2xl shadow-[#041428]/45 sm:p-8">
+          <div className="flex flex-col items-center text-center">
+            <Image
+              src="/images/logo-punto-tecnico-sm.webp"
+              alt={`Logo ${businessName}`}
+              width={96}
+              height={96}
+              unoptimized
+              priority
+              className="h-24 w-24 object-contain drop-shadow-md"
+            />
+            <span className="mt-3 inline-flex items-center gap-1.5 rounded-full border border-[#c6d8e8] bg-[#e6f2fa] px-3 py-1 text-[11px] font-bold text-[#0b4f9e]">
+              <Lock className="h-3 w-3" aria-hidden="true" />
+              Acceso privado
+            </span>
+            <h1 className="font-display mt-3 text-xl font-extrabold tracking-tight text-[#0b1f30]">
+              Panel de Estadísticas
+            </h1>
+            <p className="mt-1 text-xs text-[#5a738a]">{businessName}</p>
           </div>
 
           {!adminConfigured ? (
-            <div className="mt-5 rounded-xl border border-amber-200 bg-amber-50 p-4 text-xs leading-relaxed text-amber-900">
+            <div className="mt-6 rounded-2xl border border-[#c6d8e8] bg-[#e6f2fa] p-4 text-xs leading-relaxed text-[#0b4f9e]">
               El acceso al panel se encuentra deshabilitado temporalmente.
               Contacta al soporte técnico para activarlo.
             </div>
@@ -212,7 +231,7 @@ export default function AdminDashboard({
               <div>
                 <label
                   htmlFor="admin-password"
-                  className="block text-sm font-semibold text-slate-800"
+                  className="block text-[11px] font-bold tracking-wider text-[#5a738a] uppercase"
                 >
                   Contraseña de administrador
                 </label>
@@ -224,14 +243,14 @@ export default function AdminDashboard({
                   value={password}
                   onChange={(e) => setPassword(e.target.value)}
                   placeholder="Ingresa tu clave de acceso"
-                  className="mt-1.5 w-full rounded-xl border border-slate-300 px-3.5 py-2.5 text-sm text-slate-900 focus:border-blue-900 focus:ring-2 focus:ring-blue-900/15 focus:outline-none"
+                  className="mt-1.5 w-full rounded-[14px] border-[1.5px] border-transparent bg-[#eef5fb] px-4 py-3 text-sm text-[#0b1f30] placeholder:text-[#5a738a]/65 transition focus:border-[#0b4f9e] focus:bg-white focus:ring-4 focus:ring-[#0b4f9e]/12 focus:outline-none"
                 />
               </div>
 
               {authError ? (
                 <p
                   role="alert"
-                  className="rounded-xl border border-red-200 bg-red-50 px-3.5 py-2.5 text-xs font-semibold text-red-700"
+                  className="rounded-[14px] border border-red-200 bg-red-50 px-3.5 py-2.5 text-xs font-semibold text-red-700"
                 >
                   {authError}
                 </p>
@@ -240,10 +259,10 @@ export default function AdminDashboard({
               <button
                 type="submit"
                 disabled={loading}
-                className="flex w-full cursor-pointer items-center justify-center gap-2 rounded-xl bg-blue-950 px-4 py-3 text-sm font-extrabold text-white transition hover:bg-blue-900 disabled:opacity-60"
+                className="font-display flex h-[50px] w-full cursor-pointer items-center justify-center gap-2 rounded-full bg-gradient-to-b from-[#1764bd] via-[#0b4f9e] to-[#083d7d] px-6 text-sm font-bold text-white shadow-lg shadow-[#0b4f9e]/35 transition hover:-translate-y-0.5 hover:shadow-xl disabled:opacity-60"
               >
                 <ShieldCheck
-                  className="h-4 w-4 text-amber-400"
+                  className="h-4 w-4 text-[#6cd6ee]"
                   aria-hidden="true"
                 />
                 {loading ? "Validando..." : "Ingresar al panel"}
@@ -251,20 +270,21 @@ export default function AdminDashboard({
             </form>
           )}
 
-          <p className="mt-5 border-t border-slate-100 pt-4 text-center text-[11px] text-slate-400">
-            Área exclusiva para administración del sitio.
+          <p className="mt-6 border-t border-[#dde8f2] pt-4 text-center text-[11px] text-[#5a738a]">
+            Área exclusiva para administración de {businessName}.
           </p>
         </div>
       </div>
     );
   }
 
-  const stats = data || {
+  const stats: AnalyticsData = data || {
     updatedAt: new Date().toISOString(),
     totals: { pageviews: 0, quotes: 0, whatsappClicks: 0, phoneClicks: 0 },
     devices: { mobile: 0, desktop: 0 },
     sources: {},
     appliances: {},
+    brands: {},
     neighborhoods: {},
     daily: {},
     recentQuotes: [],
@@ -290,7 +310,8 @@ export default function AdminDashboard({
     ...last7Days.map((d) => Math.max(d.pageviews, d.contacts))
   );
 
-  const appliancesList = topEntries(stats.appliances, 5);
+  const appliancesList = topEntries(stats.appliances, 6);
+  const brandsList = topEntries(stats.brands || {}, 6);
   const neighborhoodsList = topEntries(stats.neighborhoods, 6);
   const sourcesList = topEntries(stats.sources, 6);
   const isHttpsDomain =
@@ -313,128 +334,183 @@ export default function AdminDashboard({
   ];
 
   return (
-    <div className="min-h-screen bg-slate-50 px-5 py-10 sm:px-6">
-      <div className="mx-auto max-w-6xl space-y-8">
-        {/* TOP BAR */}
-        <div className="flex flex-col justify-between gap-4 rounded-2xl border border-slate-200 bg-white p-6 shadow-xs sm:flex-row sm:items-center">
-          <div>
-            <div className="flex flex-wrap items-center gap-2">
-              <span className="inline-flex items-center gap-1.5 rounded-full bg-blue-950 px-3 py-1 text-[11px] font-bold text-amber-400">
-                <BarChart3 className="h-3.5 w-3.5" aria-hidden="true" />
-                Resumen Comercial
+    <div className="min-h-screen bg-[#f2f8fd] text-[#0b1f30]">
+      {/* TOP NAVIGATION HEADER */}
+      <header className="sticky top-0 z-30 border-b border-[#dde8f2] bg-white/90 backdrop-blur-md">
+        <div className="mx-auto flex max-w-6xl items-center justify-between gap-4 px-5 py-3.5 sm:px-6">
+          <div className="flex items-center gap-3">
+            <Image
+              src="/images/logo-punto-tecnico-sm.webp"
+              alt={`Logo ${businessName}`}
+              width={54}
+              height={54}
+              unoptimized
+              className="h-[54px] w-[54px] shrink-0 object-contain drop-shadow-xs"
+            />
+            <div>
+              <span className="font-display block text-base leading-tight font-extrabold tracking-tight text-[#0b1f30]">
+                PUNTO <span className="text-[#0b4f9e]">TÉCNICO</span>
               </span>
-              {isDemoMode ? (
-                <span className="inline-flex items-center rounded-full bg-amber-50 px-2.5 py-1 text-[11px] font-bold text-amber-800">
-                  Entorno de prueba
-                </span>
-              ) : (
-                <span className="inline-flex items-center gap-1.5 rounded-full bg-emerald-50 px-2.5 py-1 text-[11px] font-bold text-emerald-700">
-                  <span className="h-1.5 w-1.5 rounded-full bg-emerald-500" />
-                  En vivo
-                </span>
-              )}
+              <span className="block text-[11px] font-medium text-[#5a738a]">
+                Panel de solicitudes y SEO
+              </span>
             </div>
-            <h1 className="mt-2 text-2xl font-extrabold tracking-tight text-blue-950">
-              Solicitudes y Rendimiento SEO
-            </h1>
-            <p className="mt-0.5 text-xs text-slate-500">
-              Última actualización:{" "}
-              {new Date(stats.updatedAt).toLocaleString("es-CO", {
-                timeZone: "America/Bogota",
-              })}
-            </p>
           </div>
 
-          <div className="flex flex-wrap items-center gap-2.5">
-            <button
-              type="button"
-              onClick={fetchStats}
-              disabled={refreshing}
-              className="inline-flex cursor-pointer items-center gap-1.5 rounded-xl border border-slate-300 bg-white px-3.5 py-2 text-xs font-bold text-slate-800 transition hover:bg-slate-50 disabled:opacity-60"
+          <div className="flex flex-wrap items-center gap-2">
+            <a
+              href="/"
+              target="_blank"
+              rel="noopener noreferrer"
+              className="hidden items-center gap-1.5 rounded-full border border-[#c6d8e8] bg-white px-4 py-2 text-xs font-bold text-[#0b4f9e] transition hover:border-[#0b4f9e] hover:bg-[#e6f2fa] sm:inline-flex"
             >
-              <RefreshCw
-                className={`h-3.5 w-3.5 ${refreshing ? "animate-spin" : ""}`}
-                aria-hidden="true"
-              />
-              Actualizar
-            </button>
-            <button
-              type="button"
-              onClick={handleExportCsv}
-              disabled={stats.recentQuotes.length === 0}
-              className="inline-flex cursor-pointer items-center gap-1.5 rounded-xl bg-emerald-600 px-3.5 py-2 text-xs font-bold text-white transition hover:bg-emerald-700 disabled:opacity-50"
-            >
-              <Download className="h-3.5 w-3.5" aria-hidden="true" />
-              Exportar CSV
-            </button>
+              Ver sitio
+              <ExternalLink className="h-3.5 w-3.5" aria-hidden="true" />
+            </a>
             <button
               type="button"
               onClick={handleLogout}
-              className="inline-flex cursor-pointer items-center gap-1.5 rounded-xl border border-slate-300 bg-white px-3.5 py-2 text-xs font-bold text-slate-700 transition hover:border-red-300 hover:bg-red-50 hover:text-red-700"
+              className="inline-flex cursor-pointer items-center gap-1.5 rounded-full border border-[#dde8f2] bg-white px-4 py-2 text-xs font-bold text-[#5a738a] transition hover:border-red-200 hover:bg-red-50 hover:text-red-700"
             >
               <LogOut className="h-3.5 w-3.5" aria-hidden="true" />
               Salir
             </button>
           </div>
         </div>
+      </header>
+
+      <div className="mx-auto max-w-6xl space-y-7 px-5 py-8 sm:px-6 sm:py-10">
+        {/* HERO SUMMARY BANNER */}
+        <div className="relative overflow-hidden rounded-[26px] bg-gradient-to-br from-[#041d3a] via-[#0a417c] to-[#0f6fb8] p-6 text-white shadow-xl shadow-[#062c5e]/20 sm:p-8">
+          <div
+            aria-hidden="true"
+            className="pointer-events-none absolute -top-20 -right-16 h-64 w-64 rounded-full bg-[#6cd6ee]/20 blur-3xl"
+          />
+          <div className="relative flex flex-col justify-between gap-5 md:flex-row md:items-center">
+            <div>
+              <div className="flex flex-wrap items-center gap-2">
+                <span className="inline-flex items-center gap-1.5 rounded-full border border-white/25 bg-white/12 px-3 py-1 text-[11px] font-bold text-white backdrop-blur-xs">
+                  <BarChart3
+                    className="h-3.5 w-3.5 text-[#6cd6ee]"
+                    aria-hidden="true"
+                  />
+                  Resumen Comercial
+                </span>
+                {isDemoMode ? (
+                  <span className="inline-flex items-center rounded-full border border-[#6cd6ee]/40 bg-[#6cd6ee]/15 px-3 py-1 text-[11px] font-bold text-[#a9edff]">
+                    Versión de prueba
+                  </span>
+                ) : (
+                  <span className="inline-flex items-center gap-1.5 rounded-full border border-[#25d366]/40 bg-[#25d366]/20 px-3 py-1 text-[11px] font-bold text-white">
+                    <span className="h-1.5 w-1.5 rounded-full bg-[#25d366]" />
+                    En vivo
+                  </span>
+                )}
+              </div>
+              <h1 className="font-display mt-3 text-2xl font-extrabold tracking-tight sm:text-3xl">
+                Solicitudes y Rendimiento SEO
+              </h1>
+              <p className="mt-1 text-xs text-white/75">
+                Última actualización:{" "}
+                {new Date(stats.updatedAt).toLocaleString("es-CO", {
+                  timeZone: "America/Bogota",
+                })}
+              </p>
+            </div>
+
+            <div className="flex flex-wrap items-center gap-2.5">
+              <button
+                type="button"
+                onClick={fetchStats}
+                disabled={refreshing}
+                className="font-display inline-flex cursor-pointer items-center gap-1.5 rounded-full border border-white/35 bg-white/12 px-4 py-2.5 text-xs font-bold text-white backdrop-blur-xs transition hover:bg-white/22 disabled:opacity-60"
+              >
+                <RefreshCw
+                  className={`h-3.5 w-3.5 ${refreshing ? "animate-spin" : ""}`}
+                  aria-hidden="true"
+                />
+                Actualizar
+              </button>
+              <button
+                type="button"
+                onClick={handleExportCsv}
+                disabled={stats.recentQuotes.length === 0}
+                className="font-display inline-flex cursor-pointer items-center gap-1.5 rounded-full bg-white px-5 py-2.5 text-xs font-bold text-[#0b4f9e] shadow-md transition hover:-translate-y-0.5 hover:bg-[#f2f8fd] disabled:opacity-50"
+              >
+                <Download className="h-3.5 w-3.5" aria-hidden="true" />
+                Exportar CSV
+              </button>
+            </div>
+          </div>
+        </div>
 
         {/* KPI CARDS */}
         <div className="grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
-          <div className="rounded-2xl border border-slate-200 bg-white p-5 shadow-2xs">
-            <div className="flex items-center justify-between text-xs font-bold text-slate-500">
-              <span>Visitas a la página</span>
-              <Globe className="h-4 w-4 text-blue-950" aria-hidden="true" />
+          <div className="rounded-[22px] border border-[#dde8f2] bg-white p-5 shadow-xs">
+            <div className="flex items-center justify-between">
+              <span className="text-xs font-bold text-[#5a738a]">
+                Visitas a la página
+              </span>
+              <span className="grid h-9 w-9 place-items-center rounded-xl bg-[#e6f2fa] text-[#0b4f9e]">
+                <Globe className="h-4 w-4" aria-hidden="true" />
+              </span>
             </div>
-            <p className="mt-2 text-3xl font-extrabold text-blue-950">
+            <p className="font-display mt-3 text-3xl font-extrabold text-[#0b1f30]">
               {stats.totals.pageviews}
             </p>
-            <p className="mt-1 text-[11px] text-slate-500">
+            <p className="mt-1 text-[11px] text-[#5a738a]">
               Sesiones registradas en el sitio
             </p>
           </div>
 
-          <div className="rounded-2xl border border-slate-200 bg-white p-5 shadow-2xs">
-            <div className="flex items-center justify-between text-xs font-bold text-slate-500">
-              <span>Solicitudes en formulario</span>
-              <Wrench className="h-4 w-4 text-amber-600" aria-hidden="true" />
+          <div className="rounded-[22px] border border-[#dde8f2] bg-white p-5 shadow-xs">
+            <div className="flex items-center justify-between">
+              <span className="text-xs font-bold text-[#5a738a]">
+                Solicitudes en formulario
+              </span>
+              <span className="grid h-9 w-9 place-items-center rounded-xl bg-[#e6f2fa] text-[#0b4f9e]">
+                <WashingMachine className="h-4 w-4" aria-hidden="true" />
+              </span>
             </div>
-            <p className="mt-2 text-3xl font-extrabold text-blue-950">
+            <p className="font-display mt-3 text-3xl font-extrabold text-[#0b1f30]">
               {stats.totals.quotes}
             </p>
-            <p className="mt-1 text-[11px] text-slate-500">
-              Cotizaciones con equipo, falla y barrio
+            <p className="mt-1 text-[11px] text-[#5a738a]">
+              Cotizaciones con marca, falla y zona
             </p>
           </div>
 
-          <div className="rounded-2xl border border-slate-200 bg-white p-5 shadow-2xs">
-            <div className="flex items-center justify-between text-xs font-bold text-slate-500">
-              <span>WhatsApp y Llamadas</span>
-              <MessageCircle
-                className="h-4 w-4 text-emerald-600"
-                aria-hidden="true"
-              />
+          <div className="rounded-[22px] border border-[#dde8f2] bg-white p-5 shadow-xs">
+            <div className="flex items-center justify-between">
+              <span className="text-xs font-bold text-[#5a738a]">
+                WhatsApp y Llamadas
+              </span>
+              <span className="grid h-9 w-9 place-items-center rounded-xl bg-[#e7f8ef] text-[#0e8a5f]">
+                <MessageCircle className="h-4 w-4" aria-hidden="true" />
+              </span>
             </div>
-            <p className="mt-2 text-3xl font-extrabold text-blue-950">
+            <p className="font-display mt-3 text-3xl font-extrabold text-[#0b1f30]">
               {stats.totals.whatsappClicks + stats.totals.phoneClicks}
             </p>
-            <p className="mt-1 text-[11px] text-slate-500">
+            <p className="mt-1 text-[11px] text-[#5a738a]">
               {stats.totals.whatsappClicks} WhatsApp · {stats.totals.phoneClicks}{" "}
               llamadas directas
             </p>
           </div>
 
-          <div className="rounded-2xl border border-slate-200 bg-white p-5 shadow-2xs">
-            <div className="flex items-center justify-between text-xs font-bold text-slate-500">
-              <span>Tasa de contacto</span>
-              <TrendingUp
-                className="h-4 w-4 text-emerald-600"
-                aria-hidden="true"
-              />
+          <div className="rounded-[22px] border border-[#dde8f2] bg-white p-5 shadow-xs">
+            <div className="flex items-center justify-between">
+              <span className="text-xs font-bold text-[#5a738a]">
+                Tasa de contacto
+              </span>
+              <span className="grid h-9 w-9 place-items-center rounded-xl bg-[#e7f8ef] text-[#0e8a5f]">
+                <TrendingUp className="h-4 w-4" aria-hidden="true" />
+              </span>
             </div>
-            <p className="mt-2 text-3xl font-extrabold text-emerald-700">
+            <p className="font-display mt-3 text-3xl font-extrabold text-[#0e8a5f]">
               {conversionRate}%
             </p>
-            <p className="mt-1 text-[11px] text-slate-500">
+            <p className="mt-1 text-[11px] text-[#5a738a]">
               Interacciones comerciales sobre visitas
             </p>
           </div>
@@ -442,29 +518,29 @@ export default function AdminDashboard({
 
         {/* 7-DAY TREND + SEO HEALTH */}
         <div className="grid gap-6 lg:grid-cols-12">
-          <div className="rounded-2xl border border-slate-200 bg-white p-6 shadow-2xs lg:col-span-7">
-            <div className="flex items-center justify-between gap-2">
+          <div className="rounded-[22px] border border-[#dde8f2] bg-white p-6 shadow-xs lg:col-span-7">
+            <div className="flex flex-wrap items-center justify-between gap-2">
               <div>
-                <h2 className="text-base font-extrabold text-blue-950">
+                <h2 className="font-display text-base font-extrabold text-[#0b1f30]">
                   Actividad últimos 7 días
                 </h2>
-                <p className="text-xs text-slate-500">
+                <p className="text-xs text-[#5a738a]">
                   Comparativa diaria de visitas frente a contactos
                 </p>
               </div>
               <div className="flex items-center gap-3 text-[11px] font-bold">
-                <span className="inline-flex items-center gap-1 text-blue-950">
-                  <span className="h-2.5 w-2.5 rounded-xs bg-blue-950" />
+                <span className="inline-flex items-center gap-1.5 text-[#0b4f9e]">
+                  <span className="h-2.5 w-2.5 rounded-xs bg-[#0b4f9e]" />
                   Visitas
                 </span>
-                <span className="inline-flex items-center gap-1 text-emerald-700">
-                  <span className="h-2.5 w-2.5 rounded-xs bg-emerald-500" />
+                <span className="inline-flex items-center gap-1.5 text-[#0e8a5f]">
+                  <span className="h-2.5 w-2.5 rounded-xs bg-[#25d366]" />
                   Contactos
                 </span>
               </div>
             </div>
 
-            <div className="mt-6 grid h-48 grid-cols-7 items-end gap-2 border-b border-slate-100 pb-2">
+            <div className="mt-6 grid h-48 grid-cols-7 items-end gap-2 border-b border-[#eef5fb] pb-2">
               {last7Days.map((day) => {
                 const pvHeight = Math.max(
                   4,
@@ -482,16 +558,20 @@ export default function AdminDashboard({
                     <div className="flex h-36 w-full items-end justify-center gap-1">
                       <div
                         title={`${day.pageviews} visitas`}
-                        style={{ height: `${day.pageviews > 0 ? pvHeight : 3}%` }}
-                        className="w-3.5 rounded-t-md bg-blue-950 transition-all sm:w-4"
+                        style={{
+                          height: `${day.pageviews > 0 ? pvHeight : 3}%`,
+                        }}
+                        className="w-3.5 rounded-t-md bg-gradient-to-t from-[#083d7d] to-[#149fc9] transition-all sm:w-4"
                       />
                       <div
                         title={`${day.contacts} contactos`}
-                        style={{ height: `${day.contacts > 0 ? ctHeight : 3}%` }}
-                        className="w-3.5 rounded-t-md bg-emerald-500 transition-all sm:w-4"
+                        style={{
+                          height: `${day.contacts > 0 ? ctHeight : 3}%`,
+                        }}
+                        className="w-3.5 rounded-t-md bg-[#25d366] transition-all sm:w-4"
                       />
                     </div>
-                    <span className="text-[10px] font-bold text-slate-500 capitalize">
+                    <span className="text-[10px] font-bold text-[#5a738a] capitalize">
                       {day.label}
                     </span>
                   </div>
@@ -499,31 +579,34 @@ export default function AdminDashboard({
               })}
             </div>
 
-            <div className="mt-4 flex flex-wrap items-center justify-between gap-4 text-xs text-slate-600">
+            <div className="mt-4 flex flex-wrap items-center justify-between gap-4 text-xs text-[#5a738a]">
               <div className="flex items-center gap-4">
                 <span className="inline-flex items-center gap-1.5 font-semibold">
-                  <Smartphone className="h-4 w-4 text-amber-600" />
-                  Móvil: <strong>{mobilePct}%</strong> ({stats.devices.mobile})
+                  <Smartphone className="h-4 w-4 text-[#149fc9]" />
+                  Móvil:{" "}
+                  <strong className="text-[#0b1f30]">{mobilePct}%</strong> (
+                  {stats.devices.mobile})
                 </span>
                 <span className="inline-flex items-center gap-1.5 font-semibold">
-                  <Monitor className="h-4 w-4 text-blue-950" />
-                  Escritorio: <strong>{desktopPct}%</strong> (
+                  <Monitor className="h-4 w-4 text-[#0b4f9e]" />
+                  Escritorio:{" "}
+                  <strong className="text-[#0b1f30]">{desktopPct}%</strong> (
                   {stats.devices.desktop})
                 </span>
               </div>
-              <span className="inline-flex items-center gap-1 text-[11px] text-slate-500">
-                <Phone className="h-3.5 w-3.5" />
+              <span className="inline-flex items-center gap-1 text-[11px] font-semibold">
+                <Phone className="h-3.5 w-3.5 text-[#0b4f9e]" />
                 Llamadas totales: {stats.totals.phoneClicks}
               </span>
             </div>
           </div>
 
           {/* SEO HEALTH CHECKLIST */}
-          <div className="rounded-2xl border border-slate-200 bg-white p-6 shadow-2xs lg:col-span-5">
-            <h2 className="text-base font-extrabold text-blue-950">
+          <div className="rounded-[22px] border border-[#dde8f2] bg-white p-6 shadow-xs lg:col-span-5">
+            <h2 className="font-display text-base font-extrabold text-[#0b1f30]">
               Salud SEO del Sitio
             </h2>
-            <p className="mt-0.5 text-xs text-slate-500">
+            <p className="mt-0.5 text-xs text-[#5a738a]">
               Estado actual de posicionamiento y optimización
             </p>
 
@@ -531,11 +614,11 @@ export default function AdminDashboard({
               {seoChecklist.map((item) => (
                 <li
                   key={item.label}
-                  className="flex items-start gap-2.5 text-xs font-medium text-slate-700"
+                  className="flex items-start gap-2.5 text-xs font-medium text-[#0b1f30]/85"
                 >
                   <CheckCircle2
                     className={`mt-0.5 h-4 w-4 shrink-0 ${
-                      item.ok ? "text-emerald-600" : "text-amber-500"
+                      item.ok ? "text-[#0e8a5f]" : "text-[#149fc9]"
                     }`}
                     aria-hidden="true"
                   />
@@ -544,12 +627,12 @@ export default function AdminDashboard({
               ))}
             </ul>
 
-            <div className="mt-5 flex flex-wrap gap-2 border-t border-slate-100 pt-4 text-[11px] font-bold">
+            <div className="mt-5 flex flex-wrap gap-2 border-t border-[#eef5fb] pt-4 text-[11px] font-bold">
               <a
                 href="/"
                 target="_blank"
                 rel="noopener noreferrer"
-                className="inline-flex items-center gap-1 rounded-lg border border-slate-200 px-3 py-1.5 text-slate-700 hover:bg-slate-50"
+                className="inline-flex items-center gap-1 rounded-full border border-[#c6d8e8] px-3.5 py-1.5 text-[#0b4f9e] transition hover:bg-[#e6f2fa]"
               >
                 Ver página principal
                 <ExternalLink className="h-3 w-3" />
@@ -558,7 +641,7 @@ export default function AdminDashboard({
                 href="/opengraph-image"
                 target="_blank"
                 rel="noopener noreferrer"
-                className="inline-flex items-center gap-1 rounded-lg border border-slate-200 px-3 py-1.5 text-slate-700 hover:bg-slate-50"
+                className="inline-flex items-center gap-1 rounded-full border border-[#c6d8e8] px-3.5 py-1.5 text-[#0b4f9e] transition hover:bg-[#e6f2fa]"
               >
                 Vista previa WhatsApp
                 <ExternalLink className="h-3 w-3" />
@@ -567,15 +650,15 @@ export default function AdminDashboard({
           </div>
         </div>
 
-        {/* BREAKDOWNS: APPLIANCES, NEIGHBORHOODS, SEO SOURCES */}
-        <div className="grid gap-6 md:grid-cols-3">
-          <div className="rounded-2xl border border-slate-200 bg-white p-5 shadow-2xs">
-            <h3 className="flex items-center gap-2 text-sm font-extrabold text-blue-950">
-              <Wrench className="h-4 w-4 text-amber-600" />
-              Equipos más solicitados
+        {/* BREAKDOWNS: SERVICES, BRANDS, NEIGHBORHOODS, SOURCES */}
+        <div className="grid gap-5 sm:grid-cols-2 lg:grid-cols-4">
+          <div className="rounded-[22px] border border-[#dde8f2] bg-white p-5 shadow-xs">
+            <h3 className="font-display flex items-center gap-2 text-sm font-extrabold text-[#0b1f30]">
+              <WashingMachine className="h-4 w-4 text-[#0b4f9e]" />
+              Servicios solicitados
             </h3>
             {appliancesList.length === 0 ? (
-              <p className="mt-4 text-xs text-slate-500">
+              <p className="mt-4 text-xs text-[#5a738a]">
                 Aún no hay solicitudes registradas.
               </p>
             ) : (
@@ -586,16 +669,16 @@ export default function AdminDashboard({
                   );
                   return (
                     <li key={name} className="space-y-1">
-                      <div className="flex justify-between text-xs font-semibold text-slate-700">
-                        <span>{name}</span>
-                        <span>
+                      <div className="flex justify-between gap-2 text-xs font-semibold text-[#0b1f30]">
+                        <span className="truncate">{name}</span>
+                        <span className="shrink-0 text-[#5a738a]">
                           {count} ({pct}%)
                         </span>
                       </div>
-                      <div className="h-2 w-full overflow-hidden rounded-full bg-slate-100">
+                      <div className="h-2 w-full overflow-hidden rounded-full bg-[#eef5fb]">
                         <div
                           style={{ width: `${pct}%` }}
-                          className="h-full rounded-full bg-blue-950"
+                          className="h-full rounded-full bg-gradient-to-r from-[#0b4f9e] to-[#149fc9]"
                         />
                       </div>
                     </li>
@@ -605,24 +688,24 @@ export default function AdminDashboard({
             )}
           </div>
 
-          <div className="rounded-2xl border border-slate-200 bg-white p-5 shadow-2xs">
-            <h3 className="flex items-center gap-2 text-sm font-extrabold text-blue-950">
-              <MapPin className="h-4 w-4 text-amber-600" />
-              Barrios con mayor demanda
+          <div className="rounded-[22px] border border-[#dde8f2] bg-white p-5 shadow-xs">
+            <h3 className="font-display flex items-center gap-2 text-sm font-extrabold text-[#0b1f30]">
+              <Tag className="h-4 w-4 text-[#149fc9]" />
+              Marcas más consultadas
             </h3>
-            {neighborhoodsList.length === 0 ? (
-              <p className="mt-4 text-xs text-slate-500">
-                Aún no hay zonas registradas.
+            {brandsList.length === 0 ? (
+              <p className="mt-4 text-xs text-[#5a738a]">
+                Aún no hay marcas registradas.
               </p>
             ) : (
               <ul className="mt-4 space-y-2.5">
-                {neighborhoodsList.map(([zone, count]) => (
+                {brandsList.map(([brand, count]) => (
                   <li
-                    key={zone}
-                    className="flex items-center justify-between rounded-lg bg-slate-50 px-3 py-2 text-xs font-semibold text-slate-700"
+                    key={brand}
+                    className="flex items-center justify-between rounded-xl bg-[#f2f8fd] px-3 py-2 text-xs font-semibold text-[#0b1f30]"
                   >
-                    <span className="truncate">{zone}</span>
-                    <span className="rounded-full bg-blue-950 px-2 py-0.5 text-[11px] font-bold text-amber-400">
+                    <span className="truncate">{brand}</span>
+                    <span className="rounded-full bg-[#0b4f9e] px-2.5 py-0.5 text-[11px] font-bold text-white">
                       {count}
                     </span>
                   </li>
@@ -631,13 +714,39 @@ export default function AdminDashboard({
             )}
           </div>
 
-          <div className="rounded-2xl border border-slate-200 bg-white p-5 shadow-2xs">
-            <h3 className="flex items-center gap-2 text-sm font-extrabold text-blue-950">
-              <Globe className="h-4 w-4 text-amber-600" />
+          <div className="rounded-[22px] border border-[#dde8f2] bg-white p-5 shadow-xs">
+            <h3 className="font-display flex items-center gap-2 text-sm font-extrabold text-[#0b1f30]">
+              <MapPin className="h-4 w-4 text-[#0b4f9e]" />
+              Barrios / zonas
+            </h3>
+            {neighborhoodsList.length === 0 ? (
+              <p className="mt-4 text-xs text-[#5a738a]">
+                Aún no hay zonas registradas.
+              </p>
+            ) : (
+              <ul className="mt-4 space-y-2.5">
+                {neighborhoodsList.map(([zone, count]) => (
+                  <li
+                    key={zone}
+                    className="flex items-center justify-between rounded-xl bg-[#f2f8fd] px-3 py-2 text-xs font-semibold text-[#0b1f30]"
+                  >
+                    <span className="truncate">{zone}</span>
+                    <span className="rounded-full bg-[#e6f2fa] px-2.5 py-0.5 text-[11px] font-bold text-[#0b4f9e]">
+                      {count}
+                    </span>
+                  </li>
+                ))}
+              </ul>
+            )}
+          </div>
+
+          <div className="rounded-[22px] border border-[#dde8f2] bg-white p-5 shadow-xs">
+            <h3 className="font-display flex items-center gap-2 text-sm font-extrabold text-[#0b1f30]">
+              <Globe className="h-4 w-4 text-[#0e8a5f]" />
               Canales de llegada
             </h3>
             {sourcesList.length === 0 ? (
-              <p className="mt-4 text-xs text-slate-500">
+              <p className="mt-4 text-xs text-[#5a738a]">
                 Aún no hay visitas registradas.
               </p>
             ) : (
@@ -645,10 +754,10 @@ export default function AdminDashboard({
                 {sourcesList.map(([src, count]) => (
                   <li
                     key={src}
-                    className="flex items-center justify-between rounded-lg bg-slate-50 px-3 py-2 text-xs font-semibold text-slate-700"
+                    className="flex items-center justify-between rounded-xl bg-[#f2f8fd] px-3 py-2 text-xs font-semibold text-[#0b1f30]"
                   >
                     <span className="truncate">{src}</span>
-                    <span className="rounded-full bg-emerald-100 px-2 py-0.5 text-[11px] font-bold text-emerald-800">
+                    <span className="rounded-full bg-[#e7f8ef] px-2.5 py-0.5 text-[11px] font-bold text-[#0e8a5f]">
                       {count}
                     </span>
                   </li>
@@ -659,68 +768,62 @@ export default function AdminDashboard({
         </div>
 
         {/* RECENT QUOTES TABLE */}
-        <div className="overflow-hidden rounded-2xl border border-slate-200 bg-white shadow-2xs">
-          <div className="flex items-center justify-between border-b border-slate-100 px-6 py-4">
+        <div className="overflow-hidden rounded-[22px] border border-[#dde8f2] bg-white shadow-xs">
+          <div className="flex items-center justify-between border-b border-[#eef5fb] px-6 py-4">
             <div>
-              <h2 className="text-base font-extrabold text-blue-950">
+              <h2 className="font-display text-base font-extrabold text-[#0b1f30]">
                 Solicitudes recientes ({stats.recentQuotes.length})
               </h2>
-              <p className="text-xs text-slate-500">
+              <p className="text-xs text-[#5a738a]">
                 Historial de las últimas cotizaciones enviadas desde la página
               </p>
             </div>
           </div>
 
           {stats.recentQuotes.length === 0 ? (
-            <div className="px-6 py-10 text-center text-xs text-slate-500">
+            <div className="px-6 py-12 text-center text-xs text-[#5a738a]">
               Todavía no se ha registrado ninguna solicitud. Cuando un visitante
-              envíe una cotización desde la página, aparecerá aquí
+              envíe el formulario desde la página, aparecerá aquí
               automáticamente.
             </div>
           ) : (
             <div className="overflow-x-auto">
               <table className="w-full text-left text-xs">
-                <thead className="border-b border-slate-100 bg-slate-50 text-[11px] font-extrabold text-slate-600 uppercase">
+                <thead className="border-b border-[#eef5fb] bg-[#f2f8fd] text-[11px] font-extrabold text-[#5a738a] uppercase">
                   <tr>
                     <th className="px-5 py-3">Fecha</th>
-                    <th className="px-5 py-3">Equipo</th>
+                    <th className="px-5 py-3">Servicio</th>
+                    <th className="px-5 py-3">Marca</th>
                     <th className="px-5 py-3">Falla reportada</th>
                     <th className="px-5 py-3">Barrio / Zona</th>
-                    <th className="px-5 py-3">Prioridad</th>
                     <th className="px-5 py-3">Canal</th>
                   </tr>
                 </thead>
-                <tbody className="divide-y divide-slate-100">
+                <tbody className="divide-y divide-[#eef5fb]">
                   {stats.recentQuotes.slice(0, 50).map((q) => (
-                    <tr key={q.id} className="hover:bg-slate-50/70">
-                      <td className="px-5 py-3 whitespace-nowrap text-slate-500">
+                    <tr key={q.id} className="hover:bg-[#f2f8fd]/60">
+                      <td className="px-5 py-3 whitespace-nowrap text-[#5a738a]">
                         {new Date(q.timestamp).toLocaleString("es-CO", {
                           timeZone: "America/Bogota",
                           dateStyle: "short",
                           timeStyle: "short",
                         })}
                       </td>
-                      <td className="px-5 py-3 font-bold text-blue-950">
+                      <td className="px-5 py-3 font-bold text-[#0b4f9e]">
                         {q.appliance}
                       </td>
-                      <td className="max-w-xs px-5 py-3 text-slate-700">
-                        {q.issue}
-                      </td>
-                      <td className="px-5 py-3 font-semibold text-slate-700">
-                        {q.neighborhood}
-                      </td>
                       <td className="px-5 py-3 whitespace-nowrap">
-                        <span
-                          className={`rounded-full px-2.5 py-0.5 text-[11px] font-bold ${
-                            q.urgency === "Hoy mismo"
-                              ? "bg-amber-100 text-amber-900"
-                              : "bg-slate-100 text-slate-700"
-                          }`}
-                        >
-                          {q.urgency}
+                        <span className="rounded-full bg-[#e6f2fa] px-2.5 py-0.5 text-[11px] font-bold text-[#0b4f9e]">
+                          {q.brand || "—"}
                         </span>
                       </td>
-                      <td className="px-5 py-3 whitespace-nowrap text-slate-500">
+                      <td className="max-w-xs px-5 py-3 text-[#0b1f30]">
+                        {q.issue}
+                      </td>
+                      <td className="px-5 py-3 font-semibold text-[#0b1f30]">
+                        {q.neighborhood}
+                      </td>
+                      <td className="px-5 py-3 whitespace-nowrap text-[#5a738a]">
                         {q.source}
                       </td>
                     </tr>

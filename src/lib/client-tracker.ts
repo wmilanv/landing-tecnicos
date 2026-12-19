@@ -39,6 +39,7 @@ export function sendTrackEvent(
   type: TrackEventType,
   extra?: {
     appliance?: string;
+    brand?: string;
     issue?: string;
     neighborhood?: string;
     urgency?: string;
