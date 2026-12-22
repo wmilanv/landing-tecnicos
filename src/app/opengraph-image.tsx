@@ -19,6 +19,11 @@ export default function OpenGraphImage() {
   );
   const logoDataUri = `data:image/png;base64,${logoBuffer.toString("base64")}`;
 
+  const heroBuffer = readFileSync(
+    path.join(process.cwd(), "src", "app", "og-hero.jpg")
+  );
+  const heroDataUri = `data:image/jpeg;base64,${heroBuffer.toString("base64")}`;
+
   return new ImageResponse(
     (
       <div
@@ -27,139 +32,381 @@ export default function OpenGraphImage() {
           height: "100%",
           display: "flex",
           flexDirection: "column",
-          justifyContent: "space-between",
-          padding: "52px 64px",
-          background:
-            "linear-gradient(125deg, #041d3a 0%, #0a417c 52%, #0f6fb8 100%)",
-          color: "#ffffff",
           fontFamily: "sans-serif",
+          background: "#062c5e",
         }}
       >
+        {/* TOP WHITE HEADER BAR */}
         <div
           style={{
+            width: "100%",
+            height: "82px",
+            background: "#ffffff",
             display: "flex",
             alignItems: "center",
             justifyContent: "space-between",
+            padding: "0 48px",
+            borderBottom: "1px solid #dde8f2",
           }}
         >
-          <div style={{ display: "flex", alignItems: "center", gap: "20px" }}>
+          <div style={{ display: "flex", alignItems: "center", gap: "14px" }}>
             {/* eslint-disable-next-line @next/next/no-img-element -- Satori (next/og) requires standard img element */}
             <img
               src={logoDataUri}
-              width={116}
-              height={116}
+              width={60}
+              height={60}
               alt=""
-              style={{ width: "116px", height: "116px" }}
+              style={{ width: "60px", height: "60px", objectFit: "contain" }}
             />
-            <div style={{ display: "flex", flexDirection: "column", gap: "4px" }}>
-              <span
+            <div style={{ display: "flex", flexDirection: "column" }}>
+              <div
                 style={{
-                  fontSize: "34px",
+                  display: "flex",
+                  fontSize: "24px",
                   fontWeight: 800,
                   letterSpacing: "0.01em",
+                  lineHeight: 1.05,
                 }}
               >
-                {siteConfig.businessName.toUpperCase()}
-              </span>
-              <span style={{ fontSize: "19px", color: "#cfe8f6" }}>
-                Servicio técnico independiente de lavadoras
+                <span style={{ color: "#0b1f30" }}>PUNTO&nbsp;</span>
+                <span style={{ color: "#0b4f9e" }}>TÉCNICO</span>
+              </div>
+              <span
+                style={{
+                  fontSize: "13px",
+                  color: "#5a738a",
+                  marginTop: "2px",
+                }}
+              >
+                Servicio independiente de lavadoras
               </span>
             </div>
           </div>
 
-          <div
-            style={{
-              display: "flex",
-              padding: "11px 22px",
-              borderRadius: "999px",
-              border: "1px solid rgba(108, 214, 238, 0.45)",
-              background: "rgba(108, 214, 238, 0.14)",
-              color: "#a9edff",
-              fontSize: "18px",
-              fontWeight: 700,
-            }}
-          >
-            {siteConfig.city}
+          <div style={{ display: "flex", alignItems: "center", gap: "12px" }}>
+            <div
+              style={{
+                display: "flex",
+                alignItems: "center",
+                gap: "8px",
+                height: "42px",
+                padding: "0 20px",
+                borderRadius: "999px",
+                border: "1.5px solid #c6d8e8",
+                color: "#0b4f9e",
+                fontSize: "15px",
+                fontWeight: 700,
+              }}
+            >
+              <span>WhatsApp</span>
+            </div>
+            <div
+              style={{
+                display: "flex",
+                alignItems: "center",
+                gap: "8px",
+                height: "42px",
+                padding: "0 22px",
+                borderRadius: "999px",
+                background: "linear-gradient(180deg, #1764bd 0%, #0b4f9e 100%)",
+                color: "#ffffff",
+                fontSize: "15px",
+                fontWeight: 700,
+              }}
+            >
+              <span>{siteConfig.phoneDisplay}</span>
+            </div>
           </div>
         </div>
 
-        <div style={{ display: "flex", flexDirection: "column", gap: "18px" }}>
-          <div
-            style={{
-              fontSize: "58px",
-              fontWeight: 800,
-              lineHeight: 1.08,
-              letterSpacing: "-0.02em",
-              display: "flex",
-              flexWrap: "wrap",
-            }}
-          >
-            <span>Reparación y mantenimiento de&nbsp;</span>
-            <span style={{ color: "#6cd6ee" }}>lavadoras</span>
-            <span>&nbsp;a domicilio</span>
-          </div>
-          <div
-            style={{
-              fontSize: "24px",
-              color: "#e6f2fa",
-              lineHeight: 1.4,
-              maxWidth: "960px",
-            }}
-          >
-            Diagnóstico el mismo día, presupuesto antes de reparar y garantía
-            por escrito. Compra de usadas y venta de reacondicionadas.
-          </div>
-        </div>
-
+        {/* HERO BODY */}
         <div
           style={{
+            flex: 1,
+            width: "100%",
             display: "flex",
             alignItems: "center",
-            justifyContent: "space-between",
-            borderTop: "1px solid rgba(255,255,255,0.2)",
-            paddingTop: "24px",
-            fontSize: "20px",
-            color: "#e6f2fa",
+            gap: "44px",
+            padding: "30px 48px 34px 48px",
+            background:
+              "linear-gradient(118deg, #041d3a 0%, #0a417c 48%, #0f6fb8 100%)",
+            position: "relative",
           }}
         >
-          <div style={{ display: "flex", gap: "32px", alignItems: "center" }}>
-            <div style={{ display: "flex", alignItems: "center", gap: "10px" }}>
+          {/* LEFT COLUMN: TECHNICIAN PHOTO + FLOATING CHIPS */}
+          <div
+            style={{
+              width: "410px",
+              height: "470px",
+              display: "flex",
+              position: "relative",
+              flexShrink: 0,
+            }}
+          >
+            {/* eslint-disable-next-line @next/next/no-img-element -- Satori (next/og) requires standard img element */}
+            <img
+              src={heroDataUri}
+              width={400}
+              height={468}
+              alt=""
+              style={{
+                width: "400px",
+                height: "468px",
+                objectFit: "cover",
+                borderRadius: "24px",
+                border: "2px solid rgba(255,255,255,0.35)",
+              }}
+            />
+
+            {/* Top-right floating chip */}
+            <div
+              style={{
+                position: "absolute",
+                top: "24px",
+                right: "-14px",
+                display: "flex",
+                alignItems: "center",
+                gap: "8px",
+                background: "rgba(255,255,255,0.96)",
+                color: "#0b1f30",
+                padding: "9px 16px",
+                borderRadius: "999px",
+                fontSize: "13px",
+                fontWeight: 700,
+                boxShadow: "0 14px 28px rgba(4,20,40,0.45)",
+              }}
+            >
               <div
                 style={{
-                  width: "10px",
-                  height: "10px",
+                  width: "8px",
+                  height: "8px",
                   borderRadius: "999px",
-                  background: "#6cd6ee",
+                  background: "#0b4f9e",
                 }}
               />
-              <span>Todas las marcas</span>
+              <span>Respuesta el mismo día</span>
             </div>
-            <div style={{ display: "flex", alignItems: "center", gap: "10px" }}>
+
+            {/* Bottom-right floating chip */}
+            <div
+              style={{
+                position: "absolute",
+                bottom: "30px",
+                right: "-14px",
+                display: "flex",
+                alignItems: "center",
+                gap: "8px",
+                background: "rgba(255,255,255,0.96)",
+                color: "#0b1f30",
+                padding: "9px 16px",
+                borderRadius: "999px",
+                fontSize: "13px",
+                fontWeight: 700,
+                boxShadow: "0 14px 28px rgba(4,20,40,0.45)",
+              }}
+            >
               <div
                 style={{
-                  width: "10px",
-                  height: "10px",
+                  width: "8px",
+                  height: "8px",
                   borderRadius: "999px",
-                  background: "#6cd6ee",
+                  background: "#0e8a5f",
                 }}
               />
               <span>Garantía por escrito</span>
             </div>
-            <div style={{ display: "flex", alignItems: "center", gap: "10px" }}>
+          </div>
+
+          {/* RIGHT COLUMN: COPY + BENEFITS + CTA BUTTONS */}
+          <div
+            style={{
+              flex: 1,
+              display: "flex",
+              flexDirection: "column",
+              justifyContent: "center",
+              color: "#ffffff",
+            }}
+          >
+            {/* Independence Seal */}
+            <div
+              style={{
+                display: "flex",
+                alignSelf: "flex-start",
+                alignItems: "center",
+                gap: "8px",
+                padding: "7px 15px",
+                borderRadius: "999px",
+                background: "rgba(255,255,255,0.12)",
+                border: "1px solid rgba(255,255,255,0.32)",
+                fontSize: "13px",
+                fontWeight: 600,
+                color: "#ffffff",
+              }}
+            >
               <div
                 style={{
-                  width: "10px",
-                  height: "10px",
+                  width: "8px",
+                  height: "8px",
                   borderRadius: "999px",
                   background: "#6cd6ee",
                 }}
               />
-              <span>Compra y venta</span>
+              <span>Servicio técnico independiente — no somos técnicos oficiales</span>
+            </div>
+
+            {/* Headline */}
+            <div
+              style={{
+                display: "flex",
+                flexWrap: "wrap",
+                marginTop: "20px",
+                fontSize: "52px",
+                fontWeight: 800,
+                lineHeight: 1.06,
+                letterSpacing: "-0.025em",
+                color: "#ffffff",
+              }}
+            >
+              <span>Reparación y mantenimiento de&nbsp;</span>
+              <span style={{ color: "#6cd6ee", fontStyle: "italic" }}>
+                lavadoras
+              </span>
+              <span>&nbsp;a domicilio</span>
+            </div>
+
+            {/* Subtitle */}
+            <div
+              style={{
+                marginTop: "18px",
+                fontSize: "19px",
+                color: "rgba(255,255,255,0.84)",
+                lineHeight: 1.45,
+                maxWidth: "590px",
+              }}
+            >
+              Diagnóstico el mismo día, presupuesto antes de reparar y garantía
+              por escrito. Compra de usadas y venta de reacondicionadas.
+            </div>
+
+            {/* Key bullets */}
+            <div
+              style={{
+                display: "flex",
+                flexWrap: "wrap",
+                alignItems: "center",
+                gap: "18px",
+                marginTop: "20px",
+                fontSize: "14px",
+                fontWeight: 600,
+                color: "rgba(255,255,255,0.92)",
+              }}
+            >
+              <div style={{ display: "flex", alignItems: "center", gap: "8px", marginRight: "8px" }}>
+                <div
+                  style={{
+                    width: "7px",
+                    height: "7px",
+                    borderRadius: "999px",
+                    background: "#6cd6ee",
+                  }}
+                />
+                <span>Diagnóstico el mismo día</span>
+              </div>
+              <div style={{ display: "flex", alignItems: "center", gap: "8px", marginRight: "8px" }}>
+                <div
+                  style={{
+                    width: "7px",
+                    height: "7px",
+                    borderRadius: "999px",
+                    background: "#6cd6ee",
+                  }}
+                />
+                <span>Presupuesto previo</span>
+              </div>
+              <div style={{ display: "flex", alignItems: "center", gap: "8px" }}>
+                <div
+                  style={{
+                    width: "7px",
+                    height: "7px",
+                    borderRadius: "999px",
+                    background: "#6cd6ee",
+                  }}
+                />
+                <span>Garantía por escrito</span>
+              </div>
+            </div>
+
+            {/* CTA Buttons */}
+            <div
+              style={{
+                display: "flex",
+                alignItems: "center",
+                gap: "14px",
+                marginTop: "28px",
+              }}
+            >
+              <div
+                style={{
+                  display: "flex",
+                  alignItems: "center",
+                  justifyContent: "center",
+                  height: "52px",
+                  padding: "0 28px",
+                  borderRadius: "999px",
+                  background: "#ffffff",
+                  color: "#0b4f9e",
+                  fontSize: "16px",
+                  fontWeight: 800,
+                  boxShadow: "0 14px 30px rgba(4,20,40,0.4)",
+                }}
+              >
+                <span>Escribir por WhatsApp</span>
+              </div>
+              <div
+                style={{
+                  display: "flex",
+                  alignItems: "center",
+                  justifyContent: "center",
+                  height: "52px",
+                  padding: "0 26px",
+                  borderRadius: "999px",
+                  background: "rgba(255,255,255,0.12)",
+                  border: "1.5px solid rgba(255,255,255,0.45)",
+                  color: "#ffffff",
+                  fontSize: "16px",
+                  fontWeight: 700,
+                }}
+              >
+                <span>Llamar al {siteConfig.phoneDisplay}</span>
+              </div>
             </div>
           </div>
-          <span style={{ color: "#25d366", fontWeight: 800 }}>
-            Tel: {siteConfig.phoneDisplay}
-          </span>
+
+          {/* Floating WhatsApp button bottom-right */}
+          <div
+            style={{
+              position: "absolute",
+              bottom: "20px",
+              right: "20px",
+              width: "52px",
+              height: "52px",
+              borderRadius: "999px",
+              background: "#25d366",
+              display: "flex",
+              alignItems: "center",
+              justifyContent: "center",
+              boxShadow: "0 10px 22px rgba(0,0,0,0.35)",
+            }}
+          >
+            <svg
+              viewBox="0 0 24 24"
+              width="26"
+              height="26"
+              fill="#ffffff"
+            >
+              <path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.297-.347.446-.52.149-.174.198-.298.297-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.504-.334-.01-.669-.01-.993-.01-.347 0-.52.075-.795.298-.273.223-.966.966-.966 2.362 0 1.395 1.015 2.741 1.163 2.933.149.198 2.001 3.056 4.846 4.284.68.295 1.21.469 1.624.601.683.22 1.305.189 1.797.114.547-.082 1.758-.718 2.006-1.413.248-.695.248-1.29.173-1.414-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 0 1-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 0 1-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 0 1 2.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0 0 12.05 0C5.405 0 0 5.406 0 12.052c0 2.117.553 4.178 1.605 5.997L.037 24l2.117-.552a11.8 11.8 0 0 0 5.896 1.524c6.647 0 12.052-5.407 12.052-12.052 0-3.221-1.254-6.247-3.538-8.504" />
+            </svg>
+          </div>
         </div>
       </div>
     ),
