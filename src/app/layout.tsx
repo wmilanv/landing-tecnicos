@@ -2,10 +2,10 @@ import type { Metadata, Viewport } from "next";
 import { Inter, Manrope } from "next/font/google";
 import "./globals.css";
 import {
+  CATEGORIES,
   COVERAGE_ZONES,
   FAQS,
   serializeJsonLd,
-  SERVICES,
   siteConfig,
 } from "@/lib/site-config";
 
@@ -34,18 +34,18 @@ export const metadata: Metadata = {
   applicationName: siteConfig.businessName,
   category: "Home Repair Services",
   title: {
-    default: `${siteConfig.businessName} | Reparación y venta de lavadoras a domicilio`,
+    default: `${siteConfig.businessName} | Reparación y mantenimiento de electrodomésticos a domicilio`,
     template: `%s | ${siteConfig.businessName}`,
   },
   description:
-    "Servicio técnico independiente: reparación y mantenimiento de lavadoras a domicilio, compra de usadas y venta de reacondicionadas con garantía. Diagnóstico el mismo día y presupuesto antes de reparar.",
+    "Servicio técnico independiente a domicilio para todas las marcas: lavadoras, secadoras, neveras y estufas. Diagnóstico el mismo día, presupuesto antes de reparar y garantía por escrito.",
   keywords: [
+    `reparación de electrodomésticos ${siteConfig.city}`,
     `reparación de lavadoras ${siteConfig.city}`,
-    "mantenimiento de lavadoras a domicilio",
-    "compra y venta de lavadoras usadas",
-    "lavadoras reacondicionadas con garantía",
+    "reparación de secadoras a domicilio",
     "reparación de neveras y nevecones Bogotá",
-    "reparación de secadoras y estufas Bogotá",
+    "reparación de estufas Bogotá",
+    "compra y venta de lavadoras usadas",
   ],
   alternates: {
     canonical: "/",
@@ -54,9 +54,9 @@ export const metadata: Metadata = {
     },
   },
   openGraph: {
-    title: `${siteConfig.businessName} | Reparación y venta de lavadoras a domicilio`,
+    title: `${siteConfig.businessName} | Reparación y mantenimiento de electrodomésticos a domicilio`,
     description:
-      "Servicio técnico independiente: reparación y mantenimiento de lavadoras a domicilio, compra de usadas y venta de reacondicionadas con garantía. Diagnóstico el mismo día y presupuesto antes de reparar.",
+      "Todas las marcas: lavadoras, secadoras, neveras y estufas. Diagnóstico el mismo día, presupuesto antes de reparar y garantía por escrito.",
     url: siteConfig.siteUrl,
     siteName: siteConfig.businessName,
     locale: "es_CO",
@@ -64,9 +64,9 @@ export const metadata: Metadata = {
   },
   twitter: {
     card: "summary_large_image",
-    title: `${siteConfig.businessName} | Reparación y venta de lavadoras a domicilio`,
+    title: `${siteConfig.businessName} | Electrodomésticos a domicilio`,
     description:
-      "Diagnóstico el mismo día, presupuesto antes de reparar y garantía por escrito. Todas las marcas.",
+      "Todas las marcas: lavadoras, secadoras, neveras y estufas. Garantía por escrito.",
   },
   robots: siteConfig.isDemoMode
     ? {
@@ -139,13 +139,13 @@ export default function RootLayout({
         ],
         hasOfferCatalog: {
           "@type": "OfferCatalog",
-          name: "Servicios técnicos de lavadoras y línea blanca a domicilio",
-          itemListElement: SERVICES.map((service) => ({
+          name: "Servicios técnicos de electrodomésticos a domicilio",
+          itemListElement: CATEGORIES.map((cat) => ({
             "@type": "Offer",
             itemOffered: {
               "@type": "Service",
-              name: service.title,
-              description: service.description,
+              name: `${cat.title} ${cat.cityTag}`,
+              description: cat.subtitle,
               areaServed: siteConfig.city,
             },
           })),

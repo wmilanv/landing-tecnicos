@@ -78,7 +78,7 @@ export default function OpenGraphImage() {
                   marginTop: "2px",
                 }}
               >
-                Servicio independiente de lavadoras
+                Servicio independiente de electrodomésticos
               </span>
             </div>
           </div>
@@ -259,80 +259,94 @@ export default function OpenGraphImage() {
               style={{
                 display: "flex",
                 flexWrap: "wrap",
-                marginTop: "20px",
-                fontSize: "52px",
+                marginTop: "18px",
+                fontSize: "48px",
                 fontWeight: 800,
-                lineHeight: 1.06,
+                lineHeight: 1.07,
                 letterSpacing: "-0.025em",
                 color: "#ffffff",
               }}
             >
-              <span>Reparación y mantenimiento de&nbsp;</span>
+              <span>Reparación y mantenimiento de sus&nbsp;</span>
               <span style={{ color: "#6cd6ee", fontStyle: "italic" }}>
-                lavadoras
+                electrodomésticos
               </span>
               <span>&nbsp;a domicilio</span>
             </div>
 
-            {/* Subtitle */}
+            {/* Brands Label */}
             <div
               style={{
-                marginTop: "18px",
-                fontSize: "19px",
-                color: "rgba(255,255,255,0.84)",
-                lineHeight: 1.45,
-                maxWidth: "590px",
+                display: "flex",
+                alignItems: "center",
+                gap: "10px",
+                marginTop: "22px",
+                fontSize: "14px",
+                fontWeight: 800,
+                letterSpacing: "0.18em",
+                color: "#6cd6ee",
               }}
             >
-              Diagnóstico el mismo día, presupuesto antes de reparar y garantía
-              por escrito. Compra de usadas y venta de reacondicionadas.
+              <span>TODAS LAS MARCAS</span>
             </div>
 
-            {/* Key bullets */}
+            {/* Key appliances */}
             <div
               style={{
                 display: "flex",
                 flexWrap: "wrap",
                 alignItems: "center",
-                gap: "18px",
-                marginTop: "20px",
-                fontSize: "14px",
-                fontWeight: 600,
-                color: "rgba(255,255,255,0.92)",
+                gap: "16px",
+                marginTop: "14px",
+                fontSize: "17px",
+                fontWeight: 800,
+                letterSpacing: "0.06em",
+                color: "#ffffff",
               }}
             >
-              <div style={{ display: "flex", alignItems: "center", gap: "8px", marginRight: "8px" }}>
+              <div style={{ display: "flex", alignItems: "center", gap: "8px", marginRight: "10px" }}>
                 <div
                   style={{
-                    width: "7px",
-                    height: "7px",
+                    width: "8px",
+                    height: "8px",
                     borderRadius: "999px",
                     background: "#6cd6ee",
                   }}
                 />
-                <span>Diagnóstico el mismo día</span>
+                <span>LAVADORAS</span>
               </div>
-              <div style={{ display: "flex", alignItems: "center", gap: "8px", marginRight: "8px" }}>
+              <div style={{ display: "flex", alignItems: "center", gap: "8px", marginRight: "10px" }}>
                 <div
                   style={{
-                    width: "7px",
-                    height: "7px",
+                    width: "8px",
+                    height: "8px",
                     borderRadius: "999px",
                     background: "#6cd6ee",
                   }}
                 />
-                <span>Presupuesto previo</span>
+                <span>SECADORAS</span>
+              </div>
+              <div style={{ display: "flex", alignItems: "center", gap: "8px", marginRight: "10px" }}>
+                <div
+                  style={{
+                    width: "8px",
+                    height: "8px",
+                    borderRadius: "999px",
+                    background: "#6cd6ee",
+                  }}
+                />
+                <span>NEVERAS</span>
               </div>
               <div style={{ display: "flex", alignItems: "center", gap: "8px" }}>
                 <div
                   style={{
-                    width: "7px",
-                    height: "7px",
+                    width: "8px",
+                    height: "8px",
                     borderRadius: "999px",
                     background: "#6cd6ee",
                   }}
                 />
-                <span>Garantía por escrito</span>
+                <span>ESTUFAS</span>
               </div>
             </div>
 

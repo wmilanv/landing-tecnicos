@@ -1,15 +1,3 @@
-export interface ServiceItem {
-  id: string;
-  index: string;
-  featured?: boolean;
-  badge?: string;
-  icon: "washer" | "droplets" | "wrench" | "wind" | "banknote" | "truck";
-  title: string;
-  description: string;
-  tags?: string[];
-  whatsappMessage: string;
-}
-
 export interface CategoryItem {
   id: string;
   title: string;
@@ -137,78 +125,6 @@ export const BRANDS: BrandItem[] = [
   { id: "daewoo", name: "Daewoo" },
   { id: "bosch", name: "Bosch" },
   { id: "whirlpool", name: "Whirlpool" },
-];
-
-export const FORM_SERVICES = [
-  "Reparación de lavadora",
-  "Mantenimiento preventivo",
-  "Instalación de lavadora",
-  "Reparación de secadora",
-  "Comprar lavadora usada",
-  "Lavadora reacondicionada",
-] as const;
-
-export const SERVICES: ServiceItem[] = [
-  {
-    id: "reparacion",
-    index: "01",
-    featured: true,
-    badge: "Servicio principal",
-    icon: "washer",
-    title: "Reparación de lavadoras",
-    description:
-      "Fallas eléctricas, mecánicas y de electrónica. Todas las marcas y modelos, con diagnóstico a domicilio el mismo día.",
-    tags: ["Todas las marcas", "Diagnóstico el mismo día", "Garantía escrita"],
-    whatsappMessage: "Hola Punto Técnico, necesito reparar mi lavadora.",
-  },
-  {
-    id: "mantenimiento",
-    index: "02",
-    icon: "droplets",
-    title: "Mantenimiento preventivo",
-    description:
-      "Limpieza profunda de tambor, filtros y bomba para evitar fallas y malos olores.",
-    whatsappMessage:
-      "Hola Punto Técnico, quiero mantenimiento para mi lavadora.",
-  },
-  {
-    id: "instalacion",
-    index: "03",
-    icon: "wrench",
-    title: "Instalación y nivelación",
-    description:
-      "Instalación correcta, conexiones de agua y desagüe, y prueba de funcionamiento.",
-    whatsappMessage: "Hola Punto Técnico, necesito instalar una lavadora.",
-  },
-  {
-    id: "secadoras",
-    index: "04",
-    icon: "wind",
-    title: "Reparación de secadoras",
-    description:
-      "Secadoras de carga frontal y superior. Diagnóstico y repuestos con garantía.",
-    whatsappMessage: "Hola Punto Técnico, necesito reparar mi secadora.",
-  },
-  {
-    id: "compra",
-    index: "05",
-    icon: "banknote",
-    title: "Compramos tu lavadora",
-    description:
-      "Si ya no conviene repararla, la compramos o la recibimos como parte de pago.",
-    whatsappMessage:
-      "Hola Punto Técnico, quiero vender mi lavadora usada.",
-  },
-  {
-    id: "reacondicionadas",
-    index: "06",
-    icon: "truck",
-    title: "Reacondicionadas con garantía",
-    description:
-      "Lavadoras revisadas, probadas y entregadas a domicilio con garantía escrita.",
-    whatsappMessage:
-      "Hola Punto Técnico, me interesa una lavadora reacondicionada.",
-  },
 ];
 
 export const CATEGORIES: CategoryItem[] = [

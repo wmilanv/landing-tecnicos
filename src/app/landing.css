@@ -579,6 +579,69 @@
   box-shadow: 0 0 0 5px #ffffff1a;
 }
 
+.site .hero-brands-block {
+  margin-top: 26px;
+}
+
+.site .hero-brands-label {
+  font-family: var(--font-display);
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  font-size: 13px;
+  font-weight: 800;
+  letter-spacing: 0.2em;
+  text-transform: uppercase;
+  color: var(--hero-accent);
+}
+
+.site .hero-brands-label::before {
+  content: "";
+  width: 26px;
+  height: 2px;
+  border-radius: 2px;
+  background: var(--hero-accent);
+}
+
+.site .hero-appliances {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, max-content));
+  gap: 12px 34px;
+  margin: 16px 0 0;
+  padding: 0;
+  list-style: none;
+}
+
+.site .hero-appliances li {
+  display: flex;
+  align-items: center;
+  gap: 11px;
+  font-family: var(--font-display);
+  font-size: 16px;
+  font-weight: 800;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: #ffffff;
+}
+
+.site .hero-appliances .dot {
+  background: var(--hero-accent);
+  border-radius: 50%;
+  flex-shrink: 0;
+  width: 8px;
+  height: 8px;
+  box-shadow: 0 0 0 5px #ffffff1f;
+}
+
+@media (max-width: 480px) {
+  .site .hero-appliances {
+    gap: 11px 24px;
+  }
+  .site .hero-appliances li {
+    font-size: 14.5px;
+  }
+}
+
 .site .hero-cta {
   flex-wrap: wrap;
   gap: 14px;
@@ -727,65 +790,74 @@
   }
 }
 
-/* MARQUEE */
+/* MARQUEE (animated color brand logo strip) */
 .site .marquee {
-  border-top: 1px solid #ffffff24;
-  padding: 16px 0;
+  z-index: 2;
+  background: #ffffff;
+  border-block: 1px solid var(--line);
+  padding: 20px 0;
   position: relative;
   overflow: hidden;
 }
 
-.site .marquee-label {
-  z-index: 2;
-  background: linear-gradient(90deg, #062c5e 75%, transparent);
-  letter-spacing: 0.2em;
-  text-transform: uppercase;
-  color: rgba(255, 255, 255, 0.72);
-  padding: 8px 28px 8px 24px;
-  font-size: 10px;
-  font-weight: 800;
+.site .marquee::before,
+.site .marquee::after {
+  content: "";
   position: absolute;
-  top: 50%;
+  top: 0;
+  bottom: 0;
+  width: 72px;
+  z-index: 3;
+  pointer-events: none;
+}
+
+.site .marquee::before {
   left: 0;
-  transform: translateY(-50%);
+  background: linear-gradient(90deg, #ffffff 10%, rgba(255, 255, 255, 0));
+}
+
+.site .marquee::after {
+  right: 0;
+  background: linear-gradient(270deg, #ffffff 10%, rgba(255, 255, 255, 0));
 }
 
 .site .marquee-track {
   width: max-content;
-  animation: 34s linear infinite pt-marquee;
+  animation: 28s linear infinite pt-marquee;
   display: flex;
+  align-items: center;
 }
 
 .site .marquee-group {
   flex-shrink: 0;
   display: flex;
+  align-items: center;
 }
 
 .site .marquee:hover .marquee-track {
   animation-play-state: paused;
 }
 
-.site .marquee-item {
-  color: #ffffffb8;
-  font-family: var(--font-display);
-  letter-spacing: 0.14em;
-  text-transform: uppercase;
-  white-space: nowrap;
-  align-items: center;
-  gap: 18px;
-  padding: 0 20px;
-  font-size: 13px;
-  font-weight: 700;
+.site .marquee-logo {
   display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 148px;
+  height: 44px;
+  margin: 0 24px;
+  opacity: 0.92;
+  transition: opacity 0.2s, transform 0.2s;
 }
 
-.site .marquee-item::after {
-  content: "";
-  background: var(--hero-accent);
-  opacity: 0.8;
-  border-radius: 50%;
-  width: 5px;
-  height: 5px;
+.site .marquee-logo:hover {
+  opacity: 1;
+  transform: scale(1.06);
+}
+
+.site .marquee-logo svg {
+  width: 100%;
+  height: 38px;
+  object-fit: contain;
 }
 
 @keyframes pt-marquee {
@@ -795,8 +867,16 @@
 }
 
 @media (max-width: 640px) {
-  .site .marquee-label {
-    display: none;
+  .site .marquee {
+    padding: 16px 0;
+  }
+  .site .marquee-logo {
+    width: 122px;
+    height: 38px;
+    margin: 0 16px;
+  }
+  .site .marquee-logo svg {
+    height: 32px;
   }
 }
 
@@ -1933,10 +2013,29 @@
 
 /* CONTACT */
 .site .contact-grid {
-  grid-template-columns: 0.86fr 1.14fr;
+  grid-template-columns: 0.92fr 1.08fr;
   align-items: stretch;
   gap: 24px;
   display: grid;
+}
+
+.site .contact-grid .cta-panel {
+  margin-top: 0;
+  height: 100%;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  padding: 44px 40px;
+}
+
+.site .contact-grid .cta-grid {
+  grid-template-columns: 1fr;
+  gap: 28px;
+}
+
+.site .contact-grid .cta-actions {
+  flex-flow: row wrap;
+  align-items: center;
 }
 
 .site .contact-info {

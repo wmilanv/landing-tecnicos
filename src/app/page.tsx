@@ -4,15 +4,12 @@ import {
   Banknote,
   Check,
   Clock,
-  Droplets,
   FileText,
   MapPin,
   Phone,
   ShieldCheck,
   Star,
   Truck,
-  WashingMachine,
-  Wind,
   Wrench,
 } from "lucide-react";
 import "./landing.css";
@@ -23,13 +20,10 @@ import {
   defaultWhatsAppUrl,
   FAQS,
   PROCESS_STEPS,
-  SERVICES,
   siteConfig,
   TESTIMONIALS,
-  type ServiceItem,
 } from "@/lib/site-config";
 import { BrandMark } from "@/components/BrandMarks";
-import ContactForm from "@/components/ContactForm";
 import LandingEffects from "@/components/LandingEffects";
 
 export const dynamic = "force-static";
@@ -47,29 +41,6 @@ function WhatsAppIcon({ size = 19 }: { size?: number }) {
       <path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.297-.347.446-.52.149-.174.198-.298.297-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.504-.334-.01-.669-.01-.993-.01-.347 0-.52.075-.795.298-.273.223-.966.966-.966 2.362 0 1.395 1.015 2.741 1.163 2.933.149.198 2.001 3.056 4.846 4.284.68.295 1.21.469 1.624.601.683.22 1.305.189 1.797.114.547-.082 1.758-.718 2.006-1.413.248-.695.248-1.29.173-1.414-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 0 1-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 0 1-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 0 1 2.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0 0 12.05 0C5.405 0 0 5.406 0 12.052c0 2.117.553 4.178 1.605 5.997L.037 24l2.117-.552a11.8 11.8 0 0 0 5.896 1.524c6.647 0 12.052-5.407 12.052-12.052 0-3.221-1.254-6.247-3.538-8.504" />
     </svg>
   );
-}
-
-function ServiceIcon({
-  icon,
-  size = 25,
-}: {
-  icon: ServiceItem["icon"];
-  size?: number;
-}) {
-  switch (icon) {
-    case "washer":
-      return <WashingMachine size={size} strokeWidth={1.9} aria-hidden="true" />;
-    case "droplets":
-      return <Droplets size={size} strokeWidth={1.9} aria-hidden="true" />;
-    case "wrench":
-      return <Wrench size={size} strokeWidth={1.9} aria-hidden="true" />;
-    case "wind":
-      return <Wind size={size} strokeWidth={1.9} aria-hidden="true" />;
-    case "banknote":
-      return <Banknote size={size} strokeWidth={1.9} aria-hidden="true" />;
-    case "truck":
-      return <Truck size={size} strokeWidth={1.9} aria-hidden="true" />;
-  }
 }
 
 function HeroWasherMini() {
@@ -427,7 +398,7 @@ export default function HomePage() {
                 PUNTO <b>TÉCNICO</b>
               </span>
               <span className="brand-sub">
-                Servicio independiente de lavadoras
+                Servicio independiente de electrodomésticos
               </span>
             </span>
           </a>
@@ -475,38 +446,35 @@ export default function HomePage() {
               </span>
 
               <h1 data-reveal="true" style={{ ["--d" as string]: "60ms" }}>
-                Reparación y mantenimiento de{" "}
-                <span className="hero-em">lavadoras</span> a domicilio
+                Reparación y mantenimiento de sus{" "}
+                <span className="hero-em">electrodomésticos</span> a domicilio
               </h1>
 
-              <p
-                className="lead"
+              <div
+                className="hero-brands-block"
                 data-reveal="true"
-                style={{ ["--d" as string]: "120ms" }}
+                style={{ ["--d" as string]: "140ms" }}
               >
-                Diagnóstico el mismo día, presupuesto antes de reparar y
-                garantía por escrito. También compramos tu lavadora usada y
-                vendemos reacondicionadas.
-              </p>
-
-              <ul
-                className="hero-meta"
-                data-reveal="true"
-                style={{ ["--d" as string]: "180ms" }}
-              >
-                <li>
-                  <span className="dot" />
-                  Diagnóstico a domicilio el mismo día
-                </li>
-                <li>
-                  <span className="dot" />
-                  Presupuesto aprobado antes de reparar
-                </li>
-                <li>
-                  <span className="dot" />
-                  Garantía por escrito
-                </li>
-              </ul>
+                <span className="hero-brands-label">Todas las marcas</span>
+                <ul className="hero-appliances">
+                  <li>
+                    <span className="dot" />
+                    Lavadoras
+                  </li>
+                  <li>
+                    <span className="dot" />
+                    Secadoras
+                  </li>
+                  <li>
+                    <span className="dot" />
+                    Neveras
+                  </li>
+                  <li>
+                    <span className="dot" />
+                    Estufas
+                  </li>
+                </ul>
+              </div>
 
               <div
                 className="hero-cta"
@@ -573,20 +541,23 @@ export default function HomePage() {
             </div>
           </div>
 
-          <div className="marquee" aria-label="Marcas que reparamos">
-
+          <div className="marquee logo-marquee" aria-label="Marcas que reparamos">
             <div className="marquee-track">
               <div className="marquee-group" aria-hidden="false">
                 {BRANDS.map((brand) => (
-                  <span key={brand.id} className="marquee-item">
-                    {brand.name}
+                  <span key={brand.id} className="marquee-logo" title={brand.name}>
+                    <BrandMark id={brand.id} />
                   </span>
                 ))}
               </div>
               <div className="marquee-group" aria-hidden="true">
                 {BRANDS.map((brand) => (
-                  <span key={`${brand.id}-dup`} className="marquee-item">
-                    {brand.name}
+                  <span
+                    key={`${brand.id}-dup`}
+                    className="marquee-logo"
+                    title={brand.name}
+                  >
+                    <BrandMark id={brand.id} />
                   </span>
                 ))}
               </div>
@@ -643,7 +614,7 @@ export default function HomePage() {
               <div className="photo-frame about-photo">
                 <Image
                   src="/images/entrega-lavadora.webp"
-                  alt="Técnico llevando e instalando una lavadora en domicilio"
+                  alt="Técnico de Punto Técnico con uniforme y logo oficial reparando una lavadora a domicilio"
                   width={900}
                   height={675}
                   unoptimized
@@ -670,7 +641,8 @@ export default function HomePage() {
               <h2>Técnicos que llegan, explican y garantizan</h2>
               <p>
                 Somos un servicio técnico independiente especializado en
-                lavadoras: llegamos a tu casa, revisamos el equipo, te
+                electrodomésticos de línea blanca (lavadoras, secadoras, neveras
+                y estufas): llegamos a tu casa, revisamos el equipo, te
                 explicamos la falla con palabras simples y solo reparas cuando
                 apruebas el presupuesto.
               </p>
@@ -679,8 +651,7 @@ export default function HomePage() {
                   <span className="about-check">
                     <Check size={12} strokeWidth={3} aria-hidden="true" />
                   </span>
-                  Diagnóstico a domicilio el mismo día, sin llevarnos tu
-                  lavadora.
+                  Diagnóstico a domicilio el mismo día, sin trasladar tu equipo.
                 </li>
                 <li>
                   <span className="about-check">
@@ -699,8 +670,8 @@ export default function HomePage() {
                   <span className="about-check">
                     <Check size={12} strokeWidth={3} aria-hidden="true" />
                   </span>
-                  Si no conviene reparar, te la compramos o la recibimos como
-                  parte de pago.
+                  Si no conviene reparar tu lavadora, te la compramos o la
+                  recibimos como parte de pago.
                 </li>
               </ul>
               <a
@@ -710,7 +681,7 @@ export default function HomePage() {
                 rel="noopener noreferrer"
               >
                 <WhatsAppIcon size={19} />
-                Agendar visita
+                Escribir por WhatsApp
                 <ArrowRight
                   size={16}
                   strokeWidth={1.9}
@@ -722,102 +693,8 @@ export default function HomePage() {
           </div>
         </section>
 
-        {/* 5. SERVICIOS */}
-        <section id="servicios" className="section">
-          <div className="container">
-            <div className="section-head" data-reveal="true">
-              <span className="eyebrow">Servicios</span>
-              <h2>Todo lo que tu lavadora necesita, a domicilio</h2>
-              <p>
-                Reparación, mantenimiento, instalación y también compra y venta
-                de lavadoras. Agenda por WhatsApp y te confirmamos la visita.
-              </p>
-            </div>
-
-            <div className="services-grid">
-              {SERVICES.map((service) =>
-                service.featured ? (
-                  <article
-                    key={service.id}
-                    className="service-card featured"
-                    data-reveal="true"
-                  >
-                    <span className="service-index">{service.index}</span>
-                    <span className="service-icon">
-                      <ServiceIcon icon={service.icon} size={32} />
-                    </span>
-                    <div className="service-body">
-                      {service.badge ? (
-                        <span className="service-badge">
-                          <Check size={11} strokeWidth={3} aria-hidden="true" />
-                          {service.badge}
-                        </span>
-                      ) : null}
-                      <h3>{service.title}</h3>
-                      <p>{service.description}</p>
-                      {service.tags ? (
-                        <div className="service-tags">
-                          {service.tags.map((tag) => (
-                            <span key={tag}>
-                              <Check
-                                size={11}
-                                strokeWidth={3}
-                                aria-hidden="true"
-                              />
-                              {tag}
-                            </span>
-                          ))}
-                        </div>
-                      ) : null}
-                      <a
-                        className="service-link"
-                        href={buildWhatsAppUrl(service.whatsappMessage)}
-                        target="_blank"
-                        rel="noopener noreferrer"
-                      >
-                        Agendar por WhatsApp{" "}
-                        <ArrowRight
-                          size={15}
-                          strokeWidth={1.9}
-                          aria-hidden="true"
-                        />
-                      </a>
-                    </div>
-                  </article>
-                ) : (
-                  <article
-                    key={service.id}
-                    className="service-card"
-                    data-reveal="true"
-                  >
-                    <span className="service-index">{service.index}</span>
-                    <span className="service-icon">
-                      <ServiceIcon icon={service.icon} size={25} />
-                    </span>
-                    <h3>{service.title}</h3>
-                    <p>{service.description}</p>
-                    <a
-                      className="service-link"
-                      href={buildWhatsAppUrl(service.whatsappMessage)}
-                      target="_blank"
-                      rel="noopener noreferrer"
-                    >
-                      Agendar por WhatsApp{" "}
-                      <ArrowRight
-                        size={15}
-                        strokeWidth={1.9}
-                        aria-hidden="true"
-                      />
-                    </a>
-                  </article>
-                )
-              )}
-            </div>
-          </div>
-        </section>
-
-        {/* 6. CATEGORÍAS BOGOTÁ */}
-        <section id="categorias" className="section section-alt">
+        {/* 5. CATEGORÍAS BOGOTÁ */}
+        <section id="servicios" className="section section-alt">
           <div className="container">
             <div className="section-head" data-reveal="true">
               <span className="eyebrow">Servicios en Bogotá</span>
@@ -925,7 +802,7 @@ export default function HomePage() {
           <div className="container">
             <div className="section-head center" data-reveal="true">
               <span className="eyebrow">Así funciona</span>
-              <h2>De tu mensaje a tu lavadora funcionando, en 5 pasos</h2>
+              <h2>De tu mensaje a tu electrodoméstico funcionando, en 5 pasos</h2>
             </div>
 
             <div className="steps">
@@ -1100,21 +977,21 @@ export default function HomePage() {
           </div>
         </section>
 
-        {/* 12. CONTACTO + FORMULARIO + CTA FINAL */}
+        {/* 12. CONTACTO + CTA FINAL */}
         <section id="contacto" className="section section-alt">
           <div className="container">
             <div className="section-head" data-reveal="true">
               <span className="eyebrow">Contacto</span>
-              <h2>Agenda tu servicio hoy</h2>
+              <h2>Habla con un técnico hoy</h2>
               <p>
-                Escríbenos por WhatsApp o déjanos tus datos y te contactamos
-                para confirmar la visita.
+                Escríbenos por WhatsApp o llámanos directamente y coordinamos tu
+                revisión a domicilio el mismo día.
               </p>
             </div>
 
             <div className="contact-grid">
               <aside className="contact-info" data-reveal="true">
-                <h3>Hablemos de tu lavadora</h3>
+                <h3>Hablemos de tu equipo</h3>
                 <p>
                   Respondemos rápido por WhatsApp y coordinamos la visita a
                   domicilio.
@@ -1171,32 +1048,31 @@ export default function HomePage() {
                 </span>
               </aside>
 
-              <ContactForm />
-            </div>
-
-            <div className="cta-panel" data-reveal="true">
-              <div className="cta-grid">
-                <div>
-                  <h2>¿Tu lavadora dejó de funcionar?</h2>
-                  <p>
-                    Escríbenos hoy mismo: te respondemos por WhatsApp, agendamos
-                    la visita y te damos el presupuesto antes de reparar.
-                  </p>
-                </div>
-                <div className="cta-actions">
-                  <a
-                    className="btn btn-invert"
-                    href={defaultWhatsAppUrl}
-                    target="_blank"
-                    rel="noopener noreferrer"
-                  >
-                    <WhatsAppIcon size={19} />
-                    Escribir por WhatsApp
-                  </a>
-                  <a className="btn btn-ghost" href={siteConfig.phoneHref}>
-                    <Phone size={18} strokeWidth={1.9} aria-hidden="true" />
-                    Llamar al {siteConfig.phoneDisplay}
-                  </a>
+              <div className="cta-panel" data-reveal="true">
+                <div className="cta-grid">
+                  <div>
+                    <h2>¿Tu electrodoméstico dejó de funcionar?</h2>
+                    <p>
+                      Escríbenos hoy mismo: te respondemos por WhatsApp,
+                      coordinamos la visita y te damos el presupuesto antes de
+                      reparar.
+                    </p>
+                  </div>
+                  <div className="cta-actions">
+                    <a
+                      className="btn btn-invert"
+                      href={defaultWhatsAppUrl}
+                      target="_blank"
+                      rel="noopener noreferrer"
+                    >
+                      <WhatsAppIcon size={19} />
+                      Escribir por WhatsApp
+                    </a>
+                    <a className="btn btn-ghost" href={siteConfig.phoneHref}>
+                      <Phone size={18} strokeWidth={1.9} aria-hidden="true" />
+                      Llamar al {siteConfig.phoneDisplay}
+                    </a>
+                  </div>
                 </div>
               </div>
             </div>
@@ -1238,10 +1114,10 @@ export default function HomePage() {
             <div>
               <h4>Servicios</h4>
               <div className="footer-links">
-                <a href="#servicios">Reparación de lavadoras</a>
+                <a href="#servicios">Electrodomésticos</a>
+                <a href="#marcas">Marcas</a>
                 <a href="#compra-venta">Compra y venta</a>
                 <a href="#proceso">Cómo funciona</a>
-                <a href="#contacto">Agendar visita</a>
               </div>
             </div>
 
@@ -1256,7 +1132,7 @@ export default function HomePage() {
                 >
                   WhatsApp
                 </a>
-                <a href="#contacto">Formulario de contacto</a>
+                <a href="#contacto">Canales de atención</a>
               </div>
             </div>
           </div>
