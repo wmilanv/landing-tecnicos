@@ -1,5 +1,5 @@
 import type { Metadata, Viewport } from "next";
-import { Inter, Manrope } from "next/font/google";
+import { Barlow_Condensed, Inter, Manrope, Montserrat } from "next/font/google";
 import "./globals.css";
 import {
   CATEGORIES,
@@ -21,6 +21,23 @@ const inter = Inter({
   display: "swap",
   preload: true,
   variable: "--font-inter",
+});
+
+const montserrat = Montserrat({
+  subsets: ["latin"],
+  weight: ["700", "800", "900"],
+  display: "swap",
+  preload: true,
+  variable: "--font-montserrat",
+});
+
+const barlowCondensed = Barlow_Condensed({
+  subsets: ["latin"],
+  weight: ["800"],
+  style: ["italic"],
+  display: "swap",
+  preload: true,
+  variable: "--font-barlow-condensed",
 });
 
 export const viewport: Viewport = {
@@ -167,7 +184,10 @@ export default function RootLayout({
   };
 
   return (
-    <html lang="es" className={`${manrope.variable} ${inter.variable}`}>
+    <html
+      lang="es"
+      className={`${manrope.variable} ${inter.variable} ${montserrat.variable} ${barlowCondensed.variable}`}
+    >
       <body>
         <script
           type="application/ld+json"

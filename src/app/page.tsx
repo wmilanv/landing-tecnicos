@@ -720,41 +720,84 @@ export default function HomePage() {
               </p>
             </div>
 
-            <div className="cat-grid">
-              {CATEGORIES.map((cat) => (
-                <a
-                  key={cat.id}
-                  className="cat-card"
-                  href={buildWhatsAppUrl(cat.whatsappMessage)}
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  data-reveal="true"
-                >
-                  <Image
-                    src={cat.image}
-                    alt={cat.imageAlt}
-                    width={640}
-                    height={440}
-                    unoptimized
-                    loading="lazy"
-                  />
-                  <div className="cat-body">
-                    <h3>
-                      {cat.title} <span>{cat.cityTag}</span>
-                    </h3>
-                    <p>{cat.subtitle}</p>
-                    <span className="cat-cta">
-                      Agendar servicio{" "}
-                      <ArrowRight
-                        size={15}
-                        strokeWidth={1.9}
-                        className="btn-arrow"
-                        aria-hidden="true"
+            <div
+              className="cat-marquee"
+              data-reveal="true"
+              aria-label="Servicios en Bogotá"
+            >
+              <div className="cat-marquee-track">
+                <div className="cat-marquee-group" aria-hidden="false">
+                  {CATEGORIES.map((cat) => (
+                    <a
+                      key={cat.id}
+                      className="cat-card"
+                      href={buildWhatsAppUrl(cat.whatsappMessage)}
+                      target="_blank"
+                      rel="noopener noreferrer"
+                    >
+                      <Image
+                        src={cat.image}
+                        alt={cat.imageAlt}
+                        width={640}
+                        height={440}
+                        unoptimized
+                        loading="lazy"
                       />
-                    </span>
-                  </div>
-                </a>
-              ))}
+                      <div className="cat-body">
+                        <h3>
+                          {cat.title} <span>{cat.cityTag}</span>
+                        </h3>
+                        <p>{cat.subtitle}</p>
+                        <span className="cat-cta">
+                          Agendar servicio{" "}
+                          <ArrowRight
+                            size={15}
+                            strokeWidth={1.9}
+                            className="btn-arrow"
+                            aria-hidden="true"
+                          />
+                        </span>
+                      </div>
+                    </a>
+                  ))}
+                </div>
+                <div className="cat-marquee-group" aria-hidden="true">
+                  {CATEGORIES.map((cat) => (
+                    <a
+                      key={`${cat.id}-dup`}
+                      className="cat-card"
+                      href={buildWhatsAppUrl(cat.whatsappMessage)}
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      tabIndex={-1}
+                    >
+                      <Image
+                        src={cat.image}
+                        alt={cat.imageAlt}
+                        width={640}
+                        height={440}
+                        unoptimized
+                        loading="lazy"
+                      />
+                      <div className="cat-body">
+                        <h3>
+                          {cat.title} <span>{cat.cityTag}</span>
+                        </h3>
+                        <p>{cat.subtitle}</p>
+                        <span className="cat-cta">
+                          Agendar servicio{" "}
+                          <ArrowRight
+                            size={15}
+                            strokeWidth={1.9}
+                            className="btn-arrow"
+                            aria-hidden="true"
+                          />
+                        </span>
+                      </div>
+                    </a>
+                  ))}
+                </div>
+              </div>
             </div>
           </div>
         </section>
