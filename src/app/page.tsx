@@ -440,14 +440,28 @@ export default function HomePage() {
           <div className="grain" aria-hidden="true" />
           <div className="container hero-grid">
             <div className="hero-copy">
-              <span className="seal" data-reveal="true">
+              {/* <span className="seal" data-reveal="true">
                 <ShieldCheck size={16} strokeWidth={1.9} aria-hidden="true" />
                 Servicio técnico independiente — no somos técnicos oficiales
-              </span>
+              </span> */}
 
               <h1 data-reveal="true" style={{ ["--d" as string]: "60ms" }}>
-                Reparación y mantenimiento de sus{" "}
-                <span className="hero-em">electrodomésticos</span> a domicilio
+                <span className="hero-kicker-line">Reparación y mantenimiento</span>{" "}
+                <span className="hero-soft">de sus</span>{" "}
+                <span className="hero-rotator-wrap">
+                  <span className="sr-only">electrodomésticos</span>
+                  <span className="hero-rotator" aria-hidden="true">
+                    <span className="hero-rotator-track">
+                      <span className="hero-em">electrodomésticos</span>
+                      <span className="hero-em">lavadoras</span>
+                      <span className="hero-em">secadoras</span>
+                      <span className="hero-em">neveras</span>
+                      <span className="hero-em">estufas</span>
+                      <span className="hero-em">electrodomésticos</span>
+                    </span>
+                  </span>
+                </span>{" "}
+                <span className="hero-loc">a domicilio</span>
               </h1>
 
               <div
@@ -651,7 +665,7 @@ export default function HomePage() {
                   <span className="about-check">
                     <Check size={12} strokeWidth={3} aria-hidden="true" />
                   </span>
-                  Diagnóstico a domicilio el mismo día, sin trasladar tu equipo.
+                  Diagnóstico a domicilio el mismo día.
                 </li>
                 <li>
                   <span className="about-check">
@@ -762,11 +776,11 @@ export default function HomePage() {
                 />
               </div>
 
-              <span className="sena-badge">
+              {/* <span className="sena-badge">
                 <ShieldCheck size={16} strokeWidth={1.9} aria-hidden="true" />
                 Servicio técnico independiente · Certificado por el SENA · Todas
                 las marcas
-              </span>
+              </span> */}
               <span className="eyebrow">Marcas que reparamos</span>
               <h2>Expertos en lavadoras de todas las marcas</h2>
               <p>
@@ -1042,10 +1056,10 @@ export default function HomePage() {
                   </span>
                 </div>
 
-                <span className="seal">
+                {/* <span className="seal">
                   <ShieldCheck size={15} strokeWidth={1.9} aria-hidden="true" />
                   Servicio independiente — no somos técnicos oficiales
-                </span>
+                </span> */}
               </aside>
 
               <div className="cta-panel" data-reveal="true">
